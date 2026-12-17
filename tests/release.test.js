@@ -45,6 +45,18 @@ test('a requested Bluetooth phone alert needs no cloud, but does require radio p
   }
 });
 
+test('watering advice observes soil, not automatic irrigation',()=>{
+  for(const text of [ideasJA.soil[1],'いつ水やりすればいい？','水やりの時期を知りたい']) {
+    const b=app.discover(text,app.capabilities);
+    const [a]=app.architectures(b);
+    assert.equal(a.id,'moisture');
+    assert.ok(!a.capabilities.includes('actuation'));
+    assert.ok(!app.design(b,a).bom.some(row=>row.role==='Movement'));
+  }
+  const automatic=app.discover('植物に自動で水やりして',app.capabilities);
+  assert.ok(automatic.requirements.outputs.includes('Movement'));
+});
+
 test('Japanese examples lead to relevant, sourced and unapproved suggestions',()=>{
   for(const [key,[,text]] of Object.entries(ideasJA)) {
     const b=app.discover(text,app.capabilities);

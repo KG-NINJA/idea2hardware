@@ -58,8 +58,8 @@ function understand(text, suggestedGoal) {
   const identify = !!subject && !/someone|somebody|person|visitor|人が/.test(subject);
   const alert = /let me know|know (?:when|if|whether)|tell me|warn|alert|notify|message me|text me|notification|通知|知らせ|教えて|知りたい/.test(positive);
   const remote = /\bphone\b|text me|remote|スマホ/.test(positive);
-  const water = /water (?:my|the)|irrigat|水やり/.test(positive)
-    && !/when (?:should|do|to)|needs? water|水やりのタイミング/.test(positive);
+  const wateringAdvice = /when (?:should|do|to)|needs? water|水やりの(?:タイミング|時期)|いつ[^。！？]*水やり|水やりはいつ/.test(positive);
+  const water = /water (?:my|the)|irrigat|水やり/.test(positive) && !wateringAdvice;
   const dark = /gets? dark|too dark|sunset|暗く/.test(positive);
   const phenomena = [], sensed = [], actions = [], methods = [];
   const inferred = new Set();
@@ -68,7 +68,7 @@ function understand(text, suggestedGoal) {
     phenomena.push(phenomenon);
     sensed.push(value);
   }
-  if (water || /soil.*dry|土.*乾/.test(positive)) sense('environment','Water content changes','Soil moisture threshold');
+  if (water || /soil.*dry|土.*乾|水やり/.test(positive)) sense('environment','Water content changes','Soil moisture threshold');
   if (dark) sense('environment','Ambient light changes','Light level');
   if (/too (?:hot|cold)|freez|overheat|temperature|気温|温度/.test(positive))
     sense('environment','Heat transfer','Temperature');

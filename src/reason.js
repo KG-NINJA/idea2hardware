@@ -30,7 +30,7 @@ function inferGoals(frame) {
   if (facts.crossing && (frame.subject || facts.threshold || facts.indoors)) goals.add('approach');
   else if (facts.occupied || (frame.subject && facts.threshold)) goals.add('presence');
   if (facts.closure && facts.changing && !/should (?:i|we) open|open (?:my|the) .+ (?:for me|automatically)/.test(text)) goals.add('opening');
-  if (facts.plant && facts.thirst) goals.add('soil');
+  if ((facts.plant && facts.thirst) || facts.thirst === '水やり') goals.add('soil');
   if (facts.liquid) goals.add('spill');
   if (facts.thermal && !goals.has('comfort') && !goals.has('opening')) goals.add('temperature');
   if (facts.sound && !goals.size && /doorbell|recognize|detect|classify|bark|rings|チャイム|音を認識|音を判別|聞き分け/.test(text)) goals.add('sound');
