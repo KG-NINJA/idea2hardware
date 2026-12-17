@@ -163,3 +163,41 @@ test('a missing model leaves the default local engine available',async ()=>{
   const b=await app.analyze('音の方向を知りたい',true);
   assert.equal(app.architectures(b).length,2);
 });
+
+test('optional support monetization is disclosed and cannot leak ideas',()=>{
+  assert.equal(app.monetization.procurementPrograms.length,0);
+  const links=app.activeMonetizationLinks();
+  assert.equal(links.map(link=>link.type).join(','),'donation');
+  assert.equal(links.map(link=>link.url).join(','),'https://buymeacoffee.com/kgninja');
+  for(const link of links) {
+    const url=new URL(link.url);
+    assert.equal(url.protocol,'https:');
+    assert.ok(!url.search && !url.hash && !url.username && !url.password);
+    for(const copy of Object.values(link.copy)) {
+      assert.ok(copy.body.includes('optional') || copy.body.includes('任意'));
+      assert.ok(copy.body.includes('not sent') || copy.body.includes('送信されません'));
+    }
+  }
+  const b=app.discover(ideasJA.approach[1],app.capabilities);
+  const d=app.design(b,app.architectures(b)[0]);
+  const out=app.markdown(d);
+  assert.match(out,/Project support: https:\/\/buymeacoffee\.com\/kgninja/);
+  assert.match(out,/No affiliate procurement links are active/);
+});
+
+test('affiliate slots stay hidden until a reviewed direct program is configured',()=>{
+  const b=app.discover(ideasJA.comfort[1],app.capabilities);
+  const d=app.design(b,app.architectures(b)[0]);
+  assert.equal(app.procurementLinksFor(d).length,0);
+  app.monetization.procurementPrograms.push({
+    id:'reviewed-example',type:'affiliate',active:true,reviewed:false,url:'https://raw.githubusercontent.com',
+    roles:[d.bom[0].role],copy:{ja:{action:'販売店で確認'},en:{action:'Check supplier'}}
+  });
+  assert.equal(app.procurementLinksFor(d).length,0);
+  app.monetization.procurementPrograms[0].reviewed=true;
+  const [match]=app.procurementLinksFor(d);
+  assert.equal(match.id,'reviewed-example');
+  assert.deepEqual(Array.from(match.roles),[d.bom[0].role]);
+  app.monetization.procurementPrograms.pop();
+  assert.equal(app.procurementLinksFor(d).length,0);
+});

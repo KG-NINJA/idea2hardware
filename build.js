@@ -3,7 +3,7 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const read = name => fs.readFileSync(path.join(__dirname, 'src', name),'utf8').replaceAll('\r\n','\n');
 const modules = ['capabilities','graph','reason','requirements','discover','intent','architectures',
-  'pod','profiles','validate','design','export','locale'];
+  'pod','profiles','validate','design','monetization','export','locale'];
 const engine = 'const readings = ' + read('readings.json') + ';\n' + modules.map(m=>read(m+'.js')).join('\n');
 module.exports = {engine};
 
