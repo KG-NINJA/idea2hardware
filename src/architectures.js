@@ -75,6 +75,7 @@ function architectures(brief) {
       [85,65,35], 'Offline');
   } else {
     const modules = capabilities.filter(c => c.id !== 'power').map(c => c.name + ' module');
+    if (req.inputs.includes('Power measurement')) modules.push('Power measurement module');
     propose('mcu','Event-driven device','Microcontroller board',modules,
       'Read → threshold → action','Moderate',
       'Small firmware footprint; check memory and response time under peak load.', [15,modules.length*12,10], network);

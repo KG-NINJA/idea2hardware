@@ -57,6 +57,18 @@ test('watering advice observes soil, not automatic irrigation',()=>{
   assert.ok(automatic.requirements.outputs.includes('Movement'));
 });
 
+test('measure battery level only when requested, not for every battery-powered display',()=>{
+  for (const idea of ['電池の残量を表示したい','Display battery level','Battery powered display']) {
+    const b=app.discover(idea,app.capabilities);
+    const options=app.architectures(b);
+    assert.equal(options.length,2);
+    for(const a of options) {
+      const d=app.design(b,a);
+      assert.equal(d.bom.some(row=>row.role==='Power measurement module'),idea!=='Battery powered display');
+    }
+  }
+});
+
 test('Japanese examples lead to relevant, sourced and unapproved suggestions',()=>{
   for(const [key,[,text]] of Object.entries(ideasJA)) {
     const b=app.discover(text,app.capabilities);
