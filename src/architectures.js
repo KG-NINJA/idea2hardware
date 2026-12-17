@@ -9,7 +9,7 @@ function architectures(brief) {
   if (!req.inputs.length && !req.outputs.length) return [];
   const ids = capabilities.map(c => c.id);
   const target = brief.hazards.includes('Mains') ? 'STOP: require a reviewed external low-voltage source' : req.power || (voice ? 'USB-C' : 'Low-voltage DC');
-  const network = offline ? 'Offline' : req.connectivity || (voice ? 'Wi-Fi' : 'Local bus');
+  const network = offline && req.connectivity !== 'Local Bluetooth' ? 'Offline' : req.connectivity || (voice ? 'Wi-Fi' : 'Local bus');
   const options = [];
   function propose(id, name, controller, peripherals, software, difficulty, risk, estimates, connectivity) {
     const cost = estimates.reduce((sum, value) => sum + value, 0);

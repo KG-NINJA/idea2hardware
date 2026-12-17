@@ -32,6 +32,19 @@ test('audio recording restrictions allow only unstored live analysis with consen
   assert.equal(app.architectures(denied).length,0);
 });
 
+test('a requested Bluetooth phone alert needs no cloud, but does require radio permission',()=>{
+  for (const idea of ['Notify my phone via Bluetooth if the door opens. No cloud.',
+    'ドアが開いたらBluetoothでスマホに通知。クラウドなし。']) {
+    const b=app.discover(idea,app.capabilities);
+    assert.ok(b.requirements.privacy.includes('No cloud'));
+    const choices=app.architectures(b);
+    assert.ok(choices.length);
+    assert.ok(choices.every(a=>a.connectivity==='Local Bluetooth' && a.flow[3].includes('Wireless')));
+    const blocked=app.discover(idea+' No wireless.',app.capabilities);
+    assert.equal(app.architectures(blocked).length,0);
+  }
+});
+
 test('Japanese examples lead to relevant, sourced and unapproved suggestions',()=>{
   for(const [key,[,text]] of Object.entries(ideasJA)) {
     const b=app.discover(text,app.capabilities);

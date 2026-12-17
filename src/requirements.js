@@ -44,8 +44,10 @@ function understand(text, suggestedGoal) {
       '|' + noun + '(?:を使[うっい]|が必要|を使用)').test(positive))
       conflicts.push('Both requires and excludes ' + id);
   }
-  const offline = /offline|local[- ]only|on[- ]device only|never (?:upload|send)|no (?:audio )?upload|オフライン|端末内/.test(text)
-    || excluded.includes('cloud') || excluded.includes('wireless');
+  const noLink = /offline|local[- ]only|on[- ]device only|never send|オフライン|端末内|送信/.test(text)
+    || excluded.includes('wireless');
+  const offline = noLink || excluded.includes('cloud') || /never upload|no (?:audio )?upload/.test(text);
+  const localBluetooth = offline && !noLink && /bluetooth/.test(positive);
   if (offline && /\bcloud\b|upload to|requires? internet|クラウド/.test(positive))
     conflicts.push('Local-only and remote processing cannot both be required');
   if (excluded.includes('audio') && /listen|voice assistant|ai speaker|speech recognition|音声認識/.test(positive))
@@ -76,16 +78,16 @@ function understand(text, suggestedGoal) {
   if (water) { inferred.add('actuation'); actions.push('Meter water with a hard stop'); }
   if (alert) {
     actions.push('Event notification');
-    if (remote && !offline) inferred.add('wireless');
+    if (remote && (!offline || localBluetooth)) inferred.add('wireless');
     else if (!excluded.includes('display')) inferred.add('display');
     else conflicts.push('Choose an allowed notification channel, such as sound or a phone');
   }
-  if (offline && ((alert && remote) || /send to my phone/.test(positive)))
+  if (offline && !localBluetooth && ((alert && remote) || /send to my phone/.test(positive)))
     conflicts.push('Remote notification needs a permitted communication path');
   for (const id of inferred) if (excluded.includes(id)) conflicts.push('Required action conflicts with excluded ' + id);
   const timing = match(/(?:within |under |every |less than )?\d+(?:[.]\d+)?\s*(?:milliseconds?|ms\b|seconds?|s\b|minutes?|hours?|秒|分)|instant(?:ly)?|immediate(?:ly)?|real[- ]?time|すぐ|リアルタイム/);
   const outcome = text.replace(/^(?:i (?:want|need|would like) to |please )/,'').split(/[.!?。]/)[0];
-  const frame = {outcome, location, subject, identify, timing, offline, excluded, conflicts, positive, alert, remote,
+  const frame = {outcome, location, subject, identify, timing, offline, localBluetooth, excluded, conflicts, positive, alert, remote,
     inferred:[...inferred], phenomena, sensed, actions, methods};
   const infer = typeof module === 'undefined' ? reason : require('./reason');
   frame.discovery = infer(frame,suggestedGoal);

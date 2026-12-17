@@ -33,7 +33,7 @@ function discover(idea, cards, extra = [], suggestedGoal) {
     if (!offline && /wi-?fi|wireless|bluetooth|スマホ/.test(text)) proposed.add('wireless');
   }
   const relevant = cards.filter(c => (frame.inferred.includes(c.id) || proposed.has(c.id))
-    && !excluded.includes(c.id) && !(c.id === 'wireless' && offline)
+    && !excluded.includes(c.id) && !(c.id === 'wireless' && offline && !frame.localBluetooth)
     && !(c.id === 'tracking' && excluded.includes('tag')));
   const has = id => relevant.some(c => c.id === id);
   const voice = !exploration && has('audio') && !!match(/voice|ai speaker|smart speaker|talk|echo dot|conversation|listen|音声|声|会話|スマートスピーカー|話しかけ/);
@@ -86,7 +86,7 @@ function discover(idea, cards, extra = [], suggestedGoal) {
     excluded, conflicts,
     functionality: idea.trim(), inputs, outputs,
     environment: frame.location,
-    connectivity: offline ? 'Local only' : [...new Set(text.match(/wi-?fi|cloud|bluetooth|lora|internet|wireless|無線|クラウド/g))].join(' + ') || (frame.alert && frame.remote ? 'Phone link TBD' : null),
+    connectivity: frame.localBluetooth ? 'Local Bluetooth' : offline ? 'Local only' : [...new Set(text.match(/wi-?fi|cloud|bluetooth|lora|internet|wireless|無線|クラウド/g))].join(' + ') || (frame.alert && frame.remote ? 'Phone link TBD' : null),
     power: match(/usb[- ]?c|usb|battery|solar|mains|電池|バッテリー?|電源/),
     privacy: [noCamera && 'No camera', offline && 'No cloud', excluded.includes('recording') && 'No recording', excluded.includes('audio') && 'No microphone', match(/private|privacy/)].filter(Boolean).join(' · ') || null,
     budget: match(/(?:[$¥€]|usd\s*)\s*\d[\d,.]*|\d[\d,.]*\s*(?:usd|円|dollars?)/),
