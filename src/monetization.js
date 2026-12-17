@@ -24,11 +24,12 @@ const monetization = {
 };
 
 function validMonetizationUrl(item) {
-  const url = item?.url;
-  if (typeof url !== 'string' || !url.startsWith('https://') || /\s/.test(url) || /[#<{]/.test(url)) return false;
-  const end = url.indexOf('/',8);
-  const authority = end === -1 ? url.slice(8) : url.slice(8,end);
-  return Boolean(authority) && !authority.includes('@') && !authority.startsWith(':') && !authority.endsWith(':');
+  try {
+    const url = new URL(item.url);
+    return url.protocol === 'https:' && !url.username && !url.password && !url.hash && !/[<{\s]/.test(item.url);
+  } catch {
+    return false;
+  }
 }
 
 function activeMonetizationLinks() {
