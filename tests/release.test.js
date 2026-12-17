@@ -181,7 +181,7 @@ test('optional support monetization is disclosed and cannot leak ideas',()=>{
   const b=app.discover(ideasJA.approach[1],app.capabilities);
   const d=app.design(b,app.architectures(b)[0]);
   const out=app.markdown(d);
-  assert.match(out,/Project support: https:\/\/buymeacoffee\.com\/kgninja/);
+  assert.match(out,/Project support: \[Support Idea2Hardware\]\(https:\/\/buymeacoffee\.com\/kgninja\)/);
   assert.match(out,/No affiliate procurement links are active/);
 });
 

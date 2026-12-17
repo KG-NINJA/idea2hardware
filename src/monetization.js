@@ -43,7 +43,7 @@ function supportFooter() {
   const link = activeMonetizationLinks().find(item => item.id === 'support');
   if (!link) return [];
   return [
-    'Project support: ' + link.url + ' — optional donation link; it does not affect the technical content.',
+    'Project support: [Support Idea2Hardware](' + link.url + ') — optional donation link; it does not affect the technical content.',
     monetization.procurementPrograms.some(item => item.active) ? 'Affiliate procurement links are configured; verify disclosure and independence before relying on this export.' : 'No affiliate procurement links are active in this export.'
   ];
 }
