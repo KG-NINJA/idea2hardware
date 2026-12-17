@@ -35,8 +35,14 @@ function design(brief, option, at) {
   const pod = option.id === 'pod', cloud = brief.voice && option.id !== 'edge';
   const bom = bill(option);
   const profile = profiles.find(p => p.id === option.profile);
-  const wiring = pod ? podWiring() : option.peripherals.map(p => wire(p,option.controller,p));
-  if (pod) for (const p of option.peripherals.filter(p => p.endsWith(' module'))) wiring.push(wire(p,option.controller,p));
+  const sensor = brief.methods.find(m => m.id === option.id)?.component;
+  const inputs = new Set(brief.requirements.inputs.map(name => name + ' module'));
+  const wiring = pod ? podWiring() : [];
+  for (const p of option.peripherals) {
+    if (pod && !p.endsWith(' module')) continue;
+    const input = p === sensor || inputs.has(p) || /microphone/i.test(p);
+    wiring.push(input ? wire(p,p,option.controller) : wire(p,option.controller,p));
+  }
   const constraints = bom.map(item => ({
     link:item.role, supplyV:null, minV:null, maxV:null, peakMA:null, limitMA:null,
     driver:null, receiver:null, timingConfirmed:null, logicLevelsConfirmed:null, evidence:[]

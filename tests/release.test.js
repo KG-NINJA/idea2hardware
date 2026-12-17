@@ -69,6 +69,20 @@ test('measure battery level only when requested, not for every battery-powered d
   }
 });
 
+test('observation signals go to the controller and indicators receive its output',()=>{
+  for(const idea of ['水漏れを知らせて','Tell me when the door opens','電池の残量を表示したい']) {
+    const b=app.discover(idea,app.capabilities);
+    const options=app.architectures(b);
+    assert.ok(options.length);
+    for(const a of options) {
+      const d=app.design(b,a);
+      assert.ok(d.wiring.some(w=>w.to===a.controller && w.from===w.signal));
+      assert.ok(d.wiring.some(w=>w.from===a.controller && w.to.startsWith('Visual feedback')));
+      assert.ok(d.wiring.every(w=>w.gpio===null));
+    }
+  }
+});
+
 test('Japanese examples lead to relevant, sourced and unapproved suggestions',()=>{
   for(const [key,[,text]] of Object.entries(ideasJA)) {
     const b=app.discover(text,app.capabilities);
