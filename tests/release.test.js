@@ -20,6 +20,18 @@ test('both languages use the complete reference graph',()=>{
   }
 });
 
+test('audio recording restrictions allow only unstored live analysis with consent',()=>{
+  for (const ban of ['No audio recordings','Without audio recording','No camera or audio recordings']) {
+    const b=app.discover('Where does this sound come from? '+ban,app.capabilities);
+    assert.ok(b.requirements.excluded.includes('recording'));
+    const choices=app.architectures(b);
+    assert.equal(choices.length,2);
+    assert.ok(choices.every(a=>a.privacy.includes('no storage')));
+  }
+  const denied=app.discover('Where does this sound come from? No audio capture',app.capabilities);
+  assert.equal(app.architectures(denied).length,0);
+});
+
 test('Japanese examples lead to relevant, sourced and unapproved suggestions',()=>{
   for(const [key,[,text]] of Object.entries(ideasJA)) {
     const b=app.discover(text,app.capabilities);

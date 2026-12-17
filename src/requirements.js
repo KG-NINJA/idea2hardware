@@ -3,9 +3,9 @@ function understand(text, suggestedGoal) {
   const match = re => text.match(re)?.[0] ?? null;
   const rules = {
     vision:'camera|video|image|photo|visual recognition|カメラ|撮影|映像|画像|写真|動画',
-    audio:'microphone|mic|audio capture|audio|sound capture|sound|voice capture|マイク|集音|音声|(?<!録)音',
+    audio:'microphone|mic|audio capture|audio(?! recordings?\\b)|sound capture|sound|voice capture|マイク|集音|音声|(?<!録)音',
     tag:'tag|collar|rfid|タグ',
-    recording:'recording|record|save audio|store audio|録音',
+    recording:'audio recording|recording|record|save audio|store audio|録音',
     wireless:'wi-?fi|wireless|network|internet|bluetooth|無線',
     cloud:'cloud|upload|クラウド|送信',
     actuation:'motor|pump|motion of parts|モーター',
