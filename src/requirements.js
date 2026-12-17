@@ -44,8 +44,8 @@ function understand(text, suggestedGoal) {
       '|' + noun + '(?:を使[うっい]|が必要|を使用)').test(positive))
       conflicts.push('Both requires and excludes ' + id);
   }
-  const noLink = /offline|local[- ]only|on[- ]device only|never send|オフライン|端末内|送信/.test(text)
-    || excluded.includes('wireless');
+  const noLink = /offline|local[- ]only|on[- ]device only|never send|オフライン|端末内/.test(text)
+    || excluded.includes('wireless') || /送信/.test(text) && !/送信/.test(positive);
   const offline = noLink || excluded.includes('cloud') || /never upload|no (?:audio )?upload/.test(text);
   const localBluetooth = offline && !noLink && /bluetooth/.test(positive);
   if (offline && /\bcloud\b|upload to|requires? internet|クラウド/.test(positive))

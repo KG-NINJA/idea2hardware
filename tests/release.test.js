@@ -34,7 +34,7 @@ test('audio recording restrictions allow only unstored live analysis with consen
 
 test('a requested Bluetooth phone alert needs no cloud, but does require radio permission',()=>{
   for (const idea of ['Notify my phone via Bluetooth if the door opens. No cloud.',
-    'ドアが開いたらBluetoothでスマホに通知。クラウドなし。']) {
+    'ドアが開いたらBluetoothでスマホに通知を送信。クラウドなし。']) {
     const b=app.discover(idea,app.capabilities);
     assert.ok(b.requirements.privacy.includes('No cloud'));
     const choices=app.architectures(b);
