@@ -62,7 +62,8 @@ function understand(text, suggestedGoal) {
   const alert = /let me know|know (?:when|if|whether)|tell me|warn|alert|notify|message me|text me|notification|通知|知らせ|教えて|知りたい/.test(positive);
   const remote = /\bphone\b|text me|remote|スマホ/.test(positive);
   const wateringAdvice = /when (?:should|do|to)|needs? water|水やりの(?:タイミング|時期)|いつ[^。！？]*水やり|水やりはいつ/.test(positive);
-  const water = /water (?:my|the)|irrigat|水やり/.test(positive) && !wateringAdvice;
+  const wateringCommand = /自動(?:で|的に)?水やり(?:を)?し(?:て|、|たい|ます|てほしい)|水やりを自動化したい/.test(positive);
+  const water = wateringCommand || (/water (?:my|the)|irrigat|水やり/.test(positive) && !wateringAdvice);
   const dark = /gets? dark|too dark|sunset|暗く/.test(positive);
   const phenomena = [], sensed = [], actions = [], methods = [];
   const inferred = new Set();

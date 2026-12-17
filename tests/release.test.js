@@ -72,8 +72,12 @@ test('watering advice observes soil, not automatic irrigation',()=>{
     assert.ok(!a.capabilities.includes('actuation'));
     assert.ok(!app.design(b,a).bom.some(row=>row.role==='Movement'));
   }
-  const automatic=app.discover('植物に自動で水やりして',app.capabilities);
-  assert.ok(automatic.requirements.outputs.includes('Movement'));
+  for(const text of ['植物に自動で水やりして','植物に自動で水やりし、いつ水やりしたか知らせて。']) {
+    const automatic=app.discover(text,app.capabilities);
+    assert.ok(automatic.requirements.outputs.includes('Movement'));
+  }
+  const history=app.discover('いつ水やりしたか知らせて。',app.capabilities);
+  assert.ok(!history.requirements.outputs.includes('Movement'));
 });
 
 test('measure battery level only when requested, not for every battery-powered display',()=>{
