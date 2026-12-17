@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unverified component suggestion",
+  "type": "object",
+  "required": [
+    "role",
+    "quantity",
+    "part"
+  ],
+  "properties": {
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "part": {
+      "type": "null"
+    }
+  }
+}

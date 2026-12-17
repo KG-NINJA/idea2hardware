@@ -1,0 +1,67 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const app = require('./engine');
+const {ideasJA,methodsJA,voiceExample} = vm.runInContext('({ideasJA,methodsJA,voiceExample})',app);
+
+test('both languages use the complete reference graph',()=>{
+  const g=app.knowledgeGraph;
+  assert.equal(Object.keys(g.nodes).length,136);
+  assert.equal(g.edges.length,170);
+  assert.equal(Object.keys(g.sources).length,22);
+  assert.equal(Object.keys(app.applications).length,10);
+  assert.equal(app.discoveryPaths.length,19);
+  for (const p of app.discoveryPaths) assert.equal(methodsJA[p.id].length,6);
+  assert.deepEqual(Object.keys(ideasJA),Object.keys(app.applications));
+  for (const ref of Object.values(app.readings)) {
+    const url = new URL(ref.url);
+    assert.equal(url.protocol,'https:');
+    assert.ok(!url.username && !url.password && !url.search);
+  }
+});
+
+test('Japanese examples lead to relevant, sourced and unapproved suggestions',()=>{
+  for(const [key,[,text]] of Object.entries(ideasJA)) {
+    const b=app.discover(text,app.capabilities);
+    assert.equal(b.discovery.goals[0],app.applications[key][0]);
+    const choices = app.architectures(b);
+    assert.ok(choices.length);
+    for (const a of choices) {
+      const d=app.design(b,a,new Date().toISOString());
+      assert.equal(d.validation.status,'blocked');
+      assert.ok(d.references.length && d.references.every(r=>r.url.startsWith('https://')));
+      assert.ok(d.bom.every(r=>r.part===null));
+      assert.equal(d.procurement.length,0);
+      assert.match(app.markdown(d),/BLOCKED/);
+      assert.equal(JSON.parse(JSON.stringify(d)).brief.requirements.functionality,text);
+    }
+  }
+});
+
+test('all Voice Pod variants retain unknown speaker, amplifier, GPIO and approval',()=>{
+  const b=app.discover(voiceExample,app.capabilities);
+  const variants=app.podOptions(b);
+  assert.equal(variants.length,3);
+  for (const a of variants) {
+    const d=app.design(b,a,new Date().toISOString());
+    assert.equal(d.power.ampW,null);
+    assert.equal(d.power.speakerW,null);
+    assert.equal(d.validation.status,'blocked');
+    assert.equal(d.approval.state,'pending');
+    assert.ok(d.wiring.every(w=>w.gpio===null));
+    assert.match(app.markdown(d),/Speaker — blocked/);
+    assert.ok(d.references.every(r=>r.id===(a.profile==='C'?'array':'kit')));
+  }
+});
+
+test('Japanese safety signals and unknowns block construction',()=>{
+  const b=app.discover('高電圧、大電流、電池、発熱、可動部の温度を表示',app.capabilities);
+  for(const h of ['High voltage','High current','Battery','Thermal','Moving machinery']) assert.ok(b.hazards.includes(h));
+  for(const a of app.architectures(b)) assert.equal(app.design(b,a,new Date().toISOString()).validation.status,'blocked');
+});
+
+test('a missing model leaves the default local engine available',async ()=>{
+  assert.equal(await app.installedModel(),false);
+  const b=await app.analyze('音の方向を知りたい',true);
+  assert.equal(app.architectures(b).length,2);
+});

@@ -1,0 +1,142 @@
+{
+  "kit": {
+    "url": "https://wiki.seeedstudio.com/xiao_respeaker/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "fbcc0424cf3fcbdbe7479cbda01c94419eb05ac57b0a932bf74ae0e0ca8b331f"
+  },
+  "host": {
+    "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "7d7173c08720b08ed519270399bb96e12c51d02dae746907be6f4605b54e2811"
+  },
+  "array": {
+    "url": "https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "47fb578e8e591cc8d0b9d0f109a53221b5e007bbd1b90c057aa2a8f2be318f88"
+  },
+  "distance": {
+    "url": "https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "090433bc50d9ca9424ab398af62f579f30e6a706381c6c87fc6a446b5c8c76f7"
+  },
+  "motion": {
+    "url": "https://wiki.seeedstudio.com/Grove-PIR_Motion_Sensor/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "1965a61d4d81fa0d6bf2fcab040863bd853a8e39bc7a69a1c2f9310766334bda"
+  },
+  "environment": {
+    "url": "https://wiki.seeedstudio.com/Grove-TemperatureAndHumidity_Sensor/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "33bccef95fbded21800eda0f94a94a9360518ee418539d2540b52be1385583aa"
+  },
+  "actuation": {
+    "url": "https://wiki.seeedstudio.com/Grove-Servo/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "15943d3d8a0fd8c5f14a422c7ea53cc9d0c91cee9b3be83a68340022f067f75e"
+  },
+  "display": {
+    "url": "https://wiki.seeedstudio.com/Grove-OLED_Display_0.96inch/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "8a834357fa70b310af5530db7d289c4a00ca3b36e57608ace4f4d13e0242870b"
+  },
+  "tracking": {
+    "url": "https://wiki.seeedstudio.com/Grove-125KHz_RFID_Reader/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "ddcbc56c447a34b9ddce1748abf9247d682c40b5f5c11411087c5627583b5ffd"
+  },
+  "power": {
+    "url": "https://wiki.seeedstudio.com/Grove-Voltage_Divider/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "b077d39d8851c1267c5b87871723b6dedb1cfed0fdd8d8cd200df317e22784cc"
+  },
+  "vision": {
+    "url": "https://wiki.seeedstudio.com/Grove-Vision-AI-Module/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "d99f5a56ecad8f34b4bed9666689d7222c4cbe3c9a3073ab8f1f704078bde60a"
+  },
+  "co2": {
+    "url": "https://raw.githubusercontent.com/Sensirion/arduino-i2c-scd4x/master/README.md",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "7695996c736d4310e8bc1e5501ce376894b50744a80a3887d35505bb139ddd38"
+  },
+  "co2guide": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CircuitPython_SCD4X/main/README.rst",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "2927ea56c5bb33659e7a6471a3c4cfbe15b55736817d53f600a00efe8d4c69ca"
+  },
+  "air": {
+    "url": "https://raw.githubusercontent.com/Sensirion/arduino-i2c-sen5x/master/README.md",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "0fa3dedb39818d6132f3a619889cdcf5cad6349060b965aeddc5a25a4c5cadc1"
+  },
+  "temp": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit_MCP9808_Library/master/README.md",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "7a96ff132b95c9811fa915a26edc27907d6d43ad590e7fb4d095c79ef61b4324"
+  },
+  "sht": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit_SHT31/master/README.md",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "80684f45b16ead606bb6e40a6d8cbe0ddbf37e31085619ee8afb6217819829e1"
+  },
+  "lux": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit_TSL2591_Library/master/README.md",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "5c206791173de9c2614a53874b1db399ebadc6abba833265fb7862dcf6aea2b6"
+  },
+  "light": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CircuitPython_TSL2591/main/README.rst",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "80358b87a2972da3bb89bce55daa817879426381b8294096c5561fc4c7c0a63c"
+  },
+  "doa": {
+    "url": "https://raw.githubusercontent.com/LCAV/pyroomacoustics/master/pyroomacoustics/doa/doa.py",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "113c745fcb61f9de17c059bc10ad324c989647427036a175f9999a364aa9f8c6"
+  },
+  "srp": {
+    "url": "https://raw.githubusercontent.com/LCAV/pyroomacoustics/master/pyroomacoustics/doa/srp.py",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "c8ec811da5a5fd2eab132d6471110d2f0d2d5a3acf44f3fc5b7e5c7e6454c8f5"
+  },
+  "audioML": {
+    "url": "https://ai.google.dev/edge/mediapipe/solutions/audio/audio_classifier",
+    "retrieved_at_utc": "2026-12-17T13:04:18Z",
+    "source_data_hash_sha256": "b6141c96883b210c7919d8e5d196b53f2d234caa3d34de0f2322d1a4cc959bd8"
+  },
+  "moisture": {
+    "url": "https://wiki.seeedstudio.com/Grove-Moisture_Sensor/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "4d9ad3b2167e4a0ecde3acd37313b9d35c8b6d99abb3c91a6eed33a5020e80d5"
+  },
+  "water": {
+    "url": "https://wiki.seeedstudio.com/Grove-Water_Sensor/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "1d9a847b68cfac27108b29a78e04069744f377b809589419ef8f922b9085b90b"
+  },
+  "tilt": {
+    "url": "https://wiki.seeedstudio.com/Grove-3-Axis_Digital_Accelerometer-16g/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "3df2aa7ac7df16f4cb8540c1316ccb8d93f1fd1cd3ec0831ffd50168c23a5ba2"
+  },
+  "door": {
+    "url": "https://wiki.seeedstudio.com/Grove-Magnetic_Switch/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "95a7f057283582527b8331999ddadd842fe9959e0b99cc6601bb307e58f14259"
+  },
+  "pressure": {
+    "url": "https://wiki.seeedstudio.com/Grove-Round_Force_Sensor_FSR402/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "a13cd9ed0679a19b2371e568cf765dc406fb1c3fda8f4d45e6052bb727b5fde2"
+  },
+  "sound": {
+    "url": "https://wiki.seeedstudio.com/Grove-Sound_Sensor/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "7c4dddf327625fb84fd175bd0af10da9c5b15de12d2a43b0d96842c1828ecc18"
+  },
+  "presence": {
+    "url": "https://wiki.seeedstudio.com/mmwave_for_xiao/",
+    "retrieved_at_utc": "2026-12-17T13:04:17Z",
+    "source_data_hash_sha256": "e171ac1ff815efbc0e2b3a2c108fb97649a5c0ddc18a37167953723bf1de0c00"
+  }
+}
