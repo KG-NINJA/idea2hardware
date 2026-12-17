@@ -11,7 +11,7 @@
 
 1. Commercial relationships must never change discovery results, architecture ordering, safety warnings or component review.
 2. Monetized links must be visually disclosed, direct HTTPS links and use the sponsored noreferrer link relation where supported.
-3. Outbound URLs must not contain the user's idea, exported design, personal data or per-user identifiers.
+3. Outbound URLs must not contain the user's idea, exported design, personal data or per-user identifiers. Fixed affiliate tracking parameters are allowed only inside a reviewed static URL in source control; runtime input is never concatenated into a link.
 4. Do not add analytics beacons, hidden redirects or server-side storage for monetization measurement. Use only the external merchant, affiliate-network or donation-platform dashboard.
 5. Internal clicks, exports and verbal interest are not revenue. Revenue requires external settled payment or commission evidence and independent reconciliation before it is reported.
 6. BOM entries remain roles with unknown exact parts (part:null). Do not present procurement links as compatibility approval or a complete shopping list.
