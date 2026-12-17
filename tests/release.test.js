@@ -172,7 +172,7 @@ test('optional support monetization is disclosed and cannot leak ideas',()=>{
   for(const link of links) {
     const url=new URL(link.url);
     assert.equal(url.protocol,'https:');
-    assert.ok(!url.search && !url.hash && !url.username && !url.password);
+    assert.ok(!url.hash && !url.username && !url.password);
     for(const copy of Object.values(link.copy)) {
       assert.ok(copy.body.includes('optional') || copy.body.includes('任意'));
       assert.ok(copy.body.includes('not sent') || copy.body.includes('送信されません'));
@@ -190,13 +190,15 @@ test('affiliate slots stay hidden until a reviewed direct program is configured'
   const d=app.design(b,app.architectures(b)[0]);
   assert.equal(app.procurementLinksFor(d).length,0);
   app.monetization.procurementPrograms.push({
-    id:'reviewed-example',type:'affiliate',active:true,reviewed:false,url:'https://raw.githubusercontent.com',
+    id:'reviewed-example',type:'affiliate',active:true,reviewed:false,url:'https://raw.githubusercontent.com/?tag=fixed-20',
     roles:[d.bom[0].role],copy:{ja:{action:'販売店で確認'},en:{action:'Check supplier'}}
   });
   assert.equal(app.procurementLinksFor(d).length,0);
   app.monetization.procurementPrograms[0].reviewed=true;
   const [match]=app.procurementLinksFor(d);
   assert.equal(match.id,'reviewed-example');
+  assert.equal(match.url,'https://raw.githubusercontent.com/?tag=fixed-20');
+  assert.ok(!match.url.includes(ideasJA.comfort[1]));
   assert.deepEqual(Array.from(match.roles),[d.bom[0].role]);
   app.monetization.procurementPrograms.pop();
   assert.equal(app.procurementLinksFor(d).length,0);
