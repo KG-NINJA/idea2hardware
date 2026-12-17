@@ -27,6 +27,7 @@ function understand(text, suggestedGoal) {
   const jpList = new RegExp('(?:' + term + '(?:も|や|と|、|・))+' + term + jpDeny,'gu');
   const expand = group => group.match(new RegExp(term,'gu')).map(word => 'no ' + word).join(' ');
   const expanded = text.replaceAll('’',"'").replace(/\s+/gu,' ')
+    .replace(/\baudio recordings?(?:,? (?:and|or|nor) | *\/ *)capture\b/gu,'audio recording or audio capture')
     .replace(list, expand).replace(jpList, expand)
     .replace(/(?:姿|顔|人|室内)[をはも]?(?:映|写|撮)(?:さず|さない|らず|らない|したくな|りたくな)/gu,'撮影禁止');
   let positive = expanded;

@@ -28,8 +28,11 @@ test('audio recording restrictions allow only unstored live analysis with consen
     assert.equal(choices.length,2);
     assert.ok(choices.every(a=>a.privacy.includes('no storage')));
   }
-  const denied=app.discover('Where does this sound come from? No audio capture',app.capabilities);
-  assert.equal(app.architectures(denied).length,0);
+  for(const ban of ['No audio capture','No audio recording or capture','Without audio recordings and capture']) {
+    const denied=app.discover('Where does this sound come from? '+ban,app.capabilities);
+    assert.ok(denied.requirements.excluded.includes('audio'));
+    assert.equal(app.architectures(denied).length,0);
+  }
 });
 
 test('a requested Bluetooth phone alert needs no cloud, but does require radio permission',()=>{
