@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design",
+  "type": "object",
+  "required": [
+    "version",
+    "title",
+    "status",
+    "brief",
+    "architecture",
+    "bom",
+    "wiring",
+    "constraints",
+    "power",
+    "schematic",
+    "firmware",
+    "example",
+    "cloud",
+    "test_plan",
+    "procurement",
+    "validation",
+    "approval"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "draft"
+      ]
+    },
+    "approaches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Architecture"
+      }
+    },
+    "approval": {
+      "$ref": "#/$defs/HumanApproval"
+    },
+    "brief": {
+      "type": "object",
+      "required": [
+        "requirements",
+        "capabilities"
+      ],
+      "properties": {
+        "discovery": {
+          "type": "object",
+          "required": [
+            "goals",
+            "facts",
+            "optional",
+            "graph"
+          ],
+          "properties": {
+            "graph": {
+              "$ref": "#/$defs/DiscoveryGraph"
+            }
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HardwareCapability"
+          }
+        }
+      }
+    },
+    "architecture": {
+      "$ref": "#/$defs/Architecture"
+    },
+    "bom": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/BOMItem"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/CompatibilityConstraint"
+      }
+    },
+    "procurement": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TechnicalEvidence"
+      }
+    },
+    "validation": {
+      "$ref": "#/$defs/DesignValidation"
+    }
+  },
+  "$defs": {
+    "DiscoveryGraph": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "edges",
+        "sources",
+        "policy"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "object"
+        },
+        "sources": {
+          "type": "object"
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiscoveryEdge"
+          }
+        }
+      }
+    },
+    "DiscoveryEdge": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "type",
+        "explanation",
+        "source",
+        "evidence_status",
+        "confidence",
+        "limitations",
+        "path"
+      ],
+      "properties": {
+        "source": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium"
+          ]
+        },
+        "evidence_status": {
+          "enum": [
+            "design hypothesis",
+            "engineering example"
+          ]
+        }
+      }
+    },
+    "HardwareCapability": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "physical",
+        "applications",
+        "examples",
+        "limits",
+        "basis"
+      ]
+    },
+    "TechnicalEvidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "url",
+        "retrieved_at_utc",
+        "source_data_hash_sha256"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "retrieved_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_data_hash_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "CompatibilityConstraint": {
+      "type": "object",
+      "required": [
+        "link",
+        "supplyV",
+        "minV",
+        "maxV",
+        "peakMA",
+        "limitMA",
+        "driver",
+        "receiver",
+        "timingConfirmed",
+        "logicLevelsConfirmed",
+        "evidence"
+      ]
+    },
+    "Architecture": {
+      "type": "object",
+      "required": [
+        "id",
+        "controller",
+        "peripherals",
+        "capabilities",
+        "power",
+        "connectivity",
+        "software",
+        "difficulty",
+        "estimate",
+        "risk",
+        "missing",
+        "flow"
+      ]
+    },
+    "BOMItem": {
+      "type": "object",
+      "required": [
+        "role",
+        "quantity",
+        "part"
+      ],
+      "properties": {
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "part": {
+          "type": "null"
+        }
+      }
+    },
+    "DesignValidation": {
+      "type": "object",
+      "required": [
+        "status",
+        "checked_at_utc",
+        "findings",
+        "hardware_tested",
+        "simulated",
+        "approval_required"
+      ],
+      "properties": {
+        "status": {
+          "const": "blocked"
+        },
+        "approval_required": {
+          "enum": [
+            true
+          ]
+        },
+        "hardware_tested": {
+          "enum": [
+            false
+          ]
+        },
+        "simulated": {
+          "enum": [
+            false
+          ]
+        }
+      }
+    },
+    "HumanApproval": {
+      "type": "object",
+      "required": [
+        "required",
+        "state",
+        "reviewer",
+        "approved_at_utc",
+        "published_at_utc"
+      ],
+      "properties": {
+        "required": {
+          "enum": [
+            true
+          ]
+        },
+        "state": {
+          "enum": [
+            "pending"
+          ]
+        },
+        "approved_at_utc": {
+          "type": "null"
+        },
+        "published_at_utc": {
+          "type": "null"
+        }
+      }
+    }
+  }
+}
