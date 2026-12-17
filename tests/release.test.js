@@ -83,6 +83,18 @@ test('observation signals go to the controller and indicators receive its output
   }
 });
 
+test('event classification can complement but never establish a bearing',()=>{
+  const direction='Where does this sound come from?';
+  for (const text of [direction,direction+' Tell me when the washer is done.']) {
+    const b=app.discover(text,app.capabilities);
+    const edges=b.discovery.graph.edges.filter(e=>e.path==='classify');
+    assert.equal(edges.filter(e=>e.type==='complements').length,2);
+    assert.ok(!edges.some(e=>[e.from,e.to].includes('goal:direction')));
+    const classifier=app.architectures(b).find(a=>a.id==='classify');
+    assert.equal(classifier?.goal,text===direction ? undefined : app.applications.cycle[0]);
+  }
+});
+
 test('Japanese examples lead to relevant, sourced and unapproved suggestions',()=>{
   for(const [key,[,text]] of Object.entries(ideasJA)) {
     const b=app.discover(text,app.capabilities);

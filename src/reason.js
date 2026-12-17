@@ -67,7 +67,6 @@ function reason(frame,suggestedGoal) {
     if (path.id === 'radar' && (avoid.has('wireless') || /dog|cat|pet|puppy|猫|犬/.test(frame.subject))) continue;
     if (path.id === 'pressure' && /contactless|touch[- ]free|without contact|非接触/.test(text)) continue;
     if (path.id === 'vision' && !frame.identify && !/camera|video|カメラ/.test(text)) continue;
-    if (path.id === 'classify' && goals.includes('direction') && routes.length === 1) continue;
     const [phenomenon,observation,method,name,component] = routes[0].map(e => nodes[e.to].label);
     methods.push({...path,phenomenon,observation,method,name,component,
       goals:routes.map(chain => nodes[chain[0].from].label)});
@@ -88,6 +87,7 @@ function reason(frame,suggestedGoal) {
     selected.add(classifier.id);
   }
   const subset = edges.filter(e => selected.has(e.path) &&
+    (e.type !== 'complements' || selected.has(e.to.split(':')[1])) &&
     (!e.from.startsWith('goal:') || starts.includes(e.from)) &&
     (!e.to.startsWith('goal:') || starts.includes(e.to)));
   const pick = (obj,keys) => Object.fromEntries([...new Set(keys)].map(key => [key,obj[key]]));

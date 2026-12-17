@@ -126,7 +126,7 @@ const discoveryPaths = [
     energy:'Array processor stays active while listening', difficulty:'Moderate', allowance:[15,70,15]
   },
   {
-    id:'classify', goals:['direction','sound','cycle'], group:'audio', name:'Audio event classification',
+    id:'classify', goals:['sound','cycle'], complements:['bearing','onboard'], group:'audio', name:'Audio event classification',
     phenomenon:'Sounds have distinct frequency patterns', observation:'Likely event class',
     method:'Compare short audio windows with learned sound categories.', component:'Microphone and local inference host',
     bus:'USB audio proposed', library:'MediaPipe Audio Classifier', source:['audioML'], software:'Extract features → classify sound events',
@@ -196,6 +196,8 @@ function capabilityGraph() {
     link(event,reading,'observable_as',method,true);
     link(reading,technique,'measured_by',method);
     link(technique,ability,'enables',path.software,true);
+    for (const other of path.complements ?? [])
+      link(ability,'capability:'+other,'complements',risk,true);
     link(ability,part,'explore_component',component + ' is a research route, not a selected product.',true);
     link(part,node('interface',bus),'possible_interface','Check '+bus+' on the actual module.',true);
     link(technique,node('software_library',library),'software_example',library+' is a starting point; verify platform support.',true);
