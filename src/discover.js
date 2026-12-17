@@ -45,6 +45,8 @@ function discover(idea, cards, extra = [], suggestedGoal) {
     if (voice || match(/music|play|speaker|speak|音楽|スピーカー/)) outputs.push('Speaker');
   }
   if (voice) {
+    if (frame.localBluetooth)
+      conflicts.push('The offline voice design does not support Bluetooth notifications');
     inputs.push('Action button', 'Physical mute');
     outputs.push('Listening light');
   }

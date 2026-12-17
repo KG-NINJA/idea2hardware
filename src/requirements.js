@@ -49,6 +49,8 @@ function understand(text, suggestedGoal) {
     || excluded.includes('wireless') || /送信/.test(text) && !/送信/.test(positive);
   const offline = noLink || excluded.includes('cloud') || /never upload|no (?:audio )?upload/.test(text);
   const localBluetooth = offline && !noLink && /bluetooth/.test(positive);
+  if (localBluetooth && /wi-?fi|lora|setup|pairing|初期設定|ペアリング/.test(positive))
+    conflicts.push('Specify one supported event link; setup and delivery paths cannot be combined');
   if (offline && /\bcloud\b|upload to|requires? internet|クラウド/.test(positive))
     conflicts.push('Local-only and remote processing cannot both be required');
   if (excluded.includes('audio') && /listen|voice assistant|ai speaker|speech recognition|音声認識/.test(positive))
@@ -64,6 +66,7 @@ function understand(text, suggestedGoal) {
   const dark = /gets? dark|too dark|sunset|暗く/.test(positive);
   const phenomena = [], sensed = [], actions = [], methods = [];
   const inferred = new Set();
+  if (localBluetooth) inferred.add('wireless');
   function sense(id, phenomenon, value) {
     inferred.add(id);
     phenomena.push(phenomenon);

@@ -48,6 +48,22 @@ test('a requested Bluetooth phone alert needs no cloud, but does require radio p
   }
 });
 
+test('local Bluetooth is present throughout a design or blocked if unsupported',()=>{
+  for (const text of ['Send temperature via Bluetooth. No cloud.','クラウドなしで温度をBluetoothで送信']) {
+    const b=app.discover(text,app.capabilities);
+    const [a]=app.architectures(b);
+    assert.equal(a.connectivity,'Local Bluetooth');
+    assert.ok(a.flow[3].includes('Wireless'));
+    assert.ok(app.design(b,a).bom.some(row=>row.role==='Wireless'));
+  }
+  for (const text of ['Notify my phone via Wi-Fi if the door opens. Bluetooth for setup only. No cloud.',
+    'AI voice assistant, no cloud, notify my phone via Bluetooth.']) {
+    const b=app.discover(text,app.capabilities);
+    assert.ok(b.requirements.conflicts.length);
+    assert.equal(app.architectures(b).length,0);
+  }
+});
+
 test('watering advice observes soil, not automatic irrigation',()=>{
   for(const text of [ideasJA.soil[1],'いつ水やりすればいい？','水やりの時期を知りたい']) {
     const b=app.discover(text,app.capabilities);
