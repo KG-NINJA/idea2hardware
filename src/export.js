@@ -56,6 +56,6 @@ function markdown(d) {
   lines.push('    ' + d.example.split('\n').join('\n    '),'');
   section('Cloud / API proposal',d.cloud);
   section('Validation plan · not performed',d.test_plan);
-  lines.push('No purchase or approval. Review wiring, privacy, evidence, licensing and cost independently.','');
+  lines.push(...supportFooter(),'No purchase or approval. Review wiring, privacy, evidence, licensing and cost independently.','');
   return lines.join('\n');
 }

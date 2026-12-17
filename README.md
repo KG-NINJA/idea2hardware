@@ -64,7 +64,10 @@ qualified engineering review. Not for safety-critical or emergency use.
 No login, analytics, application storage, upload, automatic publication,
 camera, microphone, checkout or API proxy. Normal requests for the page
 reach the host, which may log network metadata. Only user-opened external
-links visit third parties; their terms apply. The browser, its features,
+links visit third parties; their terms apply. An optional support link is a
+direct external donation page; no idea text is included, commercial
+relationships never affect rankings, and no affiliate procurement links are
+active. See [Monetization](MONETIZATION.md). The browser, its features,
 extensions and downloaded files are under your control. Do not enter secrets.
 Cloud and sensor descriptions refer to hypothetical devices, not this app.
 
@@ -77,5 +80,5 @@ Never serve the project root. No runtime or build packages are required.
 Schemas describe the [draft](schemas/design.schema.json) and [component
 suggestion](schemas/component.schema.json). Unknown exact parts remain null.
 
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Monetization](MONETIZATION.md) ·
 [License](LICENSE) · [Attribution and rights](NOTICE.md)

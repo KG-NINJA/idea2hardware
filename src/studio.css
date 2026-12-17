@@ -3,6 +3,7 @@
 .studio nav b{font-size:20px;margin-right:auto;letter-spacing:-.8px}
 .studio nav{padding-bottom:20px;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
 .logo{background:var(--ink);color:white;display:grid;place-items:center;border-radius:10px;width:36px;height:36px;font-family:monospace}
+.studio .support{background:#eaf8f0;border:1px solid #bfe5cf;border-radius:12px;padding:14px;margin:15px 0}.studio .support h3{margin-top:0}.studio .support a{font-weight:700}
 .studio .draft{color:#814907;background:#fff1d7;font-size:12px;padding:6px 11px;border-radius:18px;font-weight:650}
 .studio .workspace{display:grid;grid-template-columns:1.28fr 1fr;gap:6%;margin:32px 0 30px;align-items:center}
 .studio .kicker,.studio .rail{color:#265cca;text-transform:uppercase;font:bold 12px/1.6 ui-monospace,monospace;letter-spacing:1px}

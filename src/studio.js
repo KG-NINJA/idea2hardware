@@ -13,12 +13,13 @@
     b.onclick = fn;
     return b;
   }
-  function link(parent,url,label) {
+  function link(parent,url,label,rel='noopener noreferrer') {
     if (!url || !url.startsWith('https://')) return;
     const a = node(parent,'a',label);
     a.href = url;
     a.target = '_blank';
-    a.rel = 'noopener noreferrer';
+    a.rel = rel;
+    return a;
   }
   function detail(parent,label,open=false) {
     const box = node(parent,'details');
@@ -85,6 +86,26 @@
     sources(box,d.references);
     node(detail(box,t('技術的な確認項目（英語）','Engineering checks')),'pre',d.validation.findings.map(f=>f.subject + ': ' + f.reason).join('\n'));
     node(box,'p',$('warning').textContent,'hold');
+    const support = activeMonetizationLinks().find(item => item.id === 'support');
+    if (support) {
+      const copy = support.copy[ja ? 'ja' : 'en'];
+      const card = node(box,'aside',null,'support');
+      node(card,'h3',copy.title);
+      node(card,'p',copy.body);
+      const row = node(card,'p');
+      link(row,support.url,copy.action,'sponsored noopener noreferrer');
+    }
+    const commercial = procurementLinksFor(d);
+    if (commercial.length) {
+      const card = node(box,'aside',null,'support');
+      node(card,'h3',t('部品を探す（広告）','Find parts (sponsored)'));
+      node(card,'p',t('外部サイトに移動します。広告収益の有無は比較順と安全性の確認に影響しません。型番の適合は未確認で、入力文は送信されません。','Opens external sites. Compensation never affects ordering or safety review. Exact parts remain unapproved, and your idea is not sent.'));
+      for (const item of commercial) {
+        const row = node(card,'p');
+        link(row,item.url,(item.copy?.[ja ? 'ja' : 'en']?.action || item.label || item.id) + ' ↗','sponsored noopener noreferrer');
+        node(row,'span',' — ' + item.roles.join(' · '));
+      }
+    }
     const label = node(box,'label');
     const accept = node(label,'input');
     accept.type = 'checkbox';
