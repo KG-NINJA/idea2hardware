@@ -18,16 +18,19 @@ const monetization = {
   digitalResources:[{
     id:'voice-failure-atlas',type:'own-digital-product',
     url:'https://buymeacoffee.com/kgninja/e/609826',
+    sampleUrl:'https://github.com/KG-NINJA/dotchatpy/blob/main/docs/voice-device-failure-atlas-sample.md',
     copy:{
       ja:{
         title:'運営者の有料資料（任意）',
         body:'音声端末を開発したときの失敗事例5件です。通信や音声が止まったときの切り分けに使えます。実装手順や互換性保証ではありません。このツールの機能は無料のままで、入力文は購入先に渡しません。',
-        action:'有料資料の内容・価格を見る ↗'
+        sampleAction:'無料見本1件を見る ↗',
+        action:'有料版5件の内容・価格を見る ↗'
       },
       en:{
         title:'Optional paid resource from this project’s maintainer',
         body:'Five failure cases from a voice-terminal build, useful for troubleshooting network or audio issues. Not build instructions or a compatibility guarantee. This tool remains free, and your idea is not shared with the store.',
-        action:'View the resource and price ↗'
+        sampleAction:'Read one free sample case ↗',
+        action:'View all five paid cases and price ↗'
       }
     }
   }],

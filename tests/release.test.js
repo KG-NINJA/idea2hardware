@@ -260,6 +260,12 @@ test('optional first-party Atlas is shown for voice designs only, without shared
   assert.equal(item.id,'voice-failure-atlas');
   assert.equal(item.url,'https://buymeacoffee.com/kgninja/e/609826');
   assert.equal(new URL(item.url).search,'');
+  assert.equal(item.sampleUrl,'https://github.com/KG-NINJA/dotchatpy/blob/main/docs/voice-device-failure-atlas-sample.md');
+  assert.equal(new URL(item.sampleUrl).search,'');
+  assert.match(item.copy.ja.sampleAction,/無料見本1件/);
+  assert.match(item.copy.en.sampleAction,/one free sample case/);
+  assert.ok(!app.markdown(d).includes(item.sampleUrl));
+  assert.ok(!JSON.stringify(d).includes(item.sampleUrl));
   assert.match(item.copy.ja.title,/運営者の有料資料/);
   assert.match(item.copy.en.title,/Optional paid resource/);
   const baseline=JSON.stringify(d);

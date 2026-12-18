@@ -112,6 +112,10 @@
       node(card,'h3',copy.title);
       node(card,'p',copy.body);
       const row = node(card,'p');
+      if (validMonetizationUrl({url:item.sampleUrl})) {
+        link(row,item.sampleUrl,copy.sampleAction,'noopener noreferrer');
+        node(row,'span',' · ');
+      }
       link(row,item.url,copy.action,'noopener noreferrer');
     }
     const label = node(box,'label');
