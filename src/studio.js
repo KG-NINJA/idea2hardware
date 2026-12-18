@@ -99,7 +99,7 @@
     if (commercial.length) {
       const card = node(box,'aside',null,'support');
       node(card,'h3',t('部品を探す（広告）','Find parts (sponsored)'));
-      node(card,'p',t('外部サイトに移動します。広告収益の有無は比較順と安全性の確認に影響しません。型番の適合は未確認で、入力文は送信されません。','Opens external sites. Compensation never affects ordering or safety review. Exact parts remain unapproved, and your idea is not sent.'));
+      node(card,'p',t('外部サイトに移動します。このリンク経由の購入で運営者が紹介料を受け取る場合があります。比較順は変わりません。このページは部品の適合を保証せず、入力文はリンクに含めません。','Opens an external site. We may earn a commission on qualifying purchases. This does not affect ordering. Parts are not approved for this design, and your idea is not included in the link.'));
       for (const item of commercial) {
         const row = node(card,'p');
         link(row,item.url,(item.copy?.[ja ? 'ja' : 'en']?.action || item.label || item.id) + ' ↗','sponsored noopener noreferrer');

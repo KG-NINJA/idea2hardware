@@ -4,8 +4,9 @@
 
 - Basic discovery, comparison and Markdown/JSON export remain free.
 - Active: one optional donation link to the maintainer's existing Buy Me a Coffee page: https://buymeacoffee.com/kgninja. It is a direct external link, opened only by the visitor. The URL contains no idea text or personal data.
-- Inactive: affiliate procurement links, paid digital reports, sponsored placements and analytics-based advertising. No affiliate program ID is configured.
-- 基本の探索・比較・保存は無料のままです。有効なのは任意の支援リンクだけで、アフィリエイト部品リンクや有料レポートは未導入です。
+- Optional affiliate link: Seeed Studio XIAO selector, only for a matching microcontroller-board role. The link is labeled and may generate commission on qualifying purchases. No affiliate URL is written to design exports. This is a category link, not an approved part.
+- Inactive: paid digital reports, sponsored rankings and analytics-based advertising.
+- 基本の探索・比較・保存は無料です。関連する設計にだけ任意の広告リンクを表示します。適合を保証する部品一覧ではありません。
 
 ## Rules / 運用ルール
 

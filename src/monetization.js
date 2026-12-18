@@ -15,7 +15,15 @@ const monetization = {
       }
     }
   },
-  procurementPrograms:[],
+  procurementPrograms:[{
+    id:'seeed-xiao-selector', type:'affiliate', active:true, reviewed:true,
+    url:'https://www.seeedstudio.com/xiao-selector?sensecap_affiliate=iqtp4in&referring_service=link',
+    roles:['Microcontroller board'],
+    copy:{
+      ja:{action:'Seeed StudioでXIAOシリーズを見る（広告リンク）'},
+      en:{action:'Browse the XIAO family at Seeed Studio (affiliate link)'}
+    }
+  }],
   policy:{
     ranking:'Commercial relationships must never change discovery results, architecture order or component safety review.',
     measurement:'Use only external merchant, affiliate-network or donation-platform dashboards. Do not collect user ideas or add analytics beacons. Fixed tracking parameters may exist only inside a reviewed static URL; runtime input is never concatenated.',
@@ -33,26 +41,29 @@ function validMonetizationUrl(item) {
 }
 
 function activeMonetizationLinks() {
-  const links = [monetization.support,...monetization.procurementPrograms].filter(item => item.active && (item.type === 'donation' || item.reviewed === true));
-  for (const item of links) {
-    if (!validMonetizationUrl(item)) return [];
-  }
-  return links;
+  const support = monetization.support;
+  const donation = support?.active === true && support.type === 'donation' && validMonetizationUrl(support) ? [support] : [];
+  return [...donation, ...monetization.procurementPrograms.filter(isReviewedProcurementProgram)];
+}
+
+function isReviewedProcurementProgram(program) {
+  return program.type === 'affiliate' && program.active === true &&
+    program.reviewed === true && validMonetizationUrl(program);
 }
 
 function procurementLinksFor(design) {
   const roles = new Set((design?.bom ?? []).map(row => row.role));
   return monetization.procurementPrograms
-    .filter(program => program.active && program.reviewed === true && validMonetizationUrl(program))
+    .filter(isReviewedProcurementProgram)
     .map(program => ({...program,roles:(program.roles ?? []).filter(role => roles.has(role))}))
     .filter(program => program.roles.length);
 }
 
-function supportFooter() {
+function supportFooter(design) {
   const link = activeMonetizationLinks().find(item => item.id === 'support');
   if (!link) return [];
   return [
     'Project support: [Support Idea2Hardware](' + link.url + ') — optional donation link; it does not affect the technical content.',
-    monetization.procurementPrograms.some(item => item.active) ? 'Affiliate procurement links are configured; verify disclosure and independence before relying on this export.' : 'No affiliate procurement links are active in this export.'
+    procurementLinksFor(design).length ? 'The design page shows optional sponsored links for matching roles. This export does not include those links or approve any parts.' : 'No affiliate procurement links are active in this export.'
   ];
 }

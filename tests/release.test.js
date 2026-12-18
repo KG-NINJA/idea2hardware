@@ -165,8 +165,7 @@ test('a missing model leaves the default local engine available',async ()=>{
 });
 
 test('optional support monetization is disclosed and cannot leak ideas',()=>{
-  assert.equal(app.monetization.procurementPrograms.length,0);
-  const links=app.activeMonetizationLinks();
+  const links=app.activeMonetizationLinks().filter(link=>link.type==='donation');
   assert.equal(links.map(link=>link.type).join(','),'donation');
   assert.equal(links.map(link=>link.url).join(','),'https://buymeacoffee.com/kgninja');
   for(const link of links) {
@@ -182,19 +181,20 @@ test('optional support monetization is disclosed and cannot leak ideas',()=>{
   const d=app.design(b,app.architectures(b)[0]);
   const out=app.markdown(d);
   assert.match(out,/Project support: \[Support Idea2Hardware\]\(https:\/\/buymeacoffee\.com\/kgninja\)/);
-  assert.match(out,/No affiliate procurement links are active/);
+  assert.match(out,/affiliate procurement links are active|optional sponsored links/);
 });
 
 test('affiliate slots stay hidden until a reviewed direct program is configured',()=>{
   const b=app.discover(ideasJA.comfort[1],app.capabilities);
-  const d=app.design(b,app.architectures(b)[0]);
+  const generated=app.design(b,app.architectures(b)[0]);
+  const d={...generated,bom:[{...generated.bom[0],role:'Test-only role'}]};
   assert.equal(app.procurementLinksFor(d).length,0);
   app.monetization.procurementPrograms.push({
     id:'reviewed-example',type:'affiliate',active:true,reviewed:false,url:'https://raw.githubusercontent.com/?tag=fixed-20',
     roles:[d.bom[0].role],copy:{ja:{action:'販売店で確認'},en:{action:'Check supplier'}}
   });
   assert.equal(app.procurementLinksFor(d).length,0);
-  app.monetization.procurementPrograms[0].reviewed=true;
+  app.monetization.procurementPrograms.at(-1).reviewed=true;
   const [match]=app.procurementLinksFor(d);
   assert.equal(match.id,'reviewed-example');
   assert.equal(match.url,'https://raw.githubusercontent.com/?tag=fixed-20');
@@ -202,4 +202,52 @@ test('affiliate slots stay hidden until a reviewed direct program is configured'
   assert.deepEqual(Array.from(match.roles),[d.bom[0].role]);
   app.monetization.procurementPrograms.pop();
   assert.equal(app.procurementLinksFor(d).length,0);
+});
+
+test('only reviewed matching sponsored links are disclosed; exported ideas never change the static link', () => {
+  const program = {
+    id:'synthetic-catalog',type:'affiliate',active:true,reviewed:true,
+    url:'https://merchant.example/catalog?ref=fixture%2B1&campaign=xiao%20selector',
+    roles:['Synthetic dev board']
+  };
+  const d=app.design(app.discover(ideasJA.comfort[1],app.capabilities),
+    app.architectures(app.discover(ideasJA.comfort[1],app.capabilities))[0]);
+  const match={...d,bom:[{...d.bom[0],role:'Synthetic dev board'}]};
+  for(const override of [{reviewed:false},{active:false},{type:'donation'},{url:'http://merchant.example/'},{url:'https://merchant.example/#tag'}]) {
+    app.monetization.procurementPrograms.push({...program,...override});
+    try {
+      assert.equal(app.procurementLinksFor(match).length,0);
+      assert.equal(app.activeMonetizationLinks().filter(i=>i.id==='synthetic-catalog').length,0);
+      assert.match(app.markdown(match),/No affiliate procurement links are active/);
+    } finally {
+      app.monetization.procurementPrograms.pop();
+    }
+  }
+  app.monetization.procurementPrograms.push(program);
+  try {
+    const other={...d,bom:[{...d.bom[0],role:'Unrelated role'}]};
+    assert.equal(app.procurementLinksFor(other).length,0);
+    assert.match(app.markdown(other),/No affiliate procurement links are active/);
+    assert.equal(app.procurementLinksFor(match)[0].url,program.url);
+    assert.match(app.markdown(match),/optional sponsored links for matching roles/);
+    assert.ok(!app.markdown(match).includes(program.url));
+    assert.ok(!JSON.stringify(match).includes(program.url));
+  } finally {
+    app.monetization.procurementPrograms.pop();
+  }
+});
+
+test('XIAO link is exact, scoped, disclosed in both languages and absent from exports', () => {
+  const exact='https://www.seeedstudio.com/xiao-selector?sensecap_affiliate=iqtp4in&referring_service=link';
+  const b=app.discover(ideasJA.comfort[1],app.capabilities);
+  const source=app.design(b,app.architectures(b)[0]);
+  const design={...source,bom:[{role:'Microcontroller board',quantity:1,part:null}]};
+  const hits=app.procurementLinksFor(design);
+  assert.equal(hits.length,1);
+  assert.equal(hits[0].url,exact);
+  assert.match(hits[0].copy.ja.action,/広告リンク/);
+  assert.match(hits[0].copy.en.action,/affiliate link/);
+  assert.equal(app.procurementLinksFor({...design,bom:[{role:'Unrelated role'}]}).length,0);
+  assert.ok(!app.markdown(design).includes(exact));
+  assert.ok(!JSON.stringify(design).includes(exact));
 });
