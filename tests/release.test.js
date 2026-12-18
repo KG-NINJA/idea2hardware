@@ -262,12 +262,14 @@ test('optional first-party Atlas is shown for voice designs only, without shared
   assert.equal(new URL(item.url).search,'');
   assert.equal(item.sampleUrl,'https://github.com/KG-NINJA/dotchatpy/blob/main/docs/voice-device-failure-atlas-sample.md');
   assert.equal(new URL(item.sampleUrl).search,'');
-  assert.match(item.copy.ja.sampleAction,/無料見本1件/);
-  assert.match(item.copy.en.sampleAction,/one free sample case/);
+  assert.match(item.copy.ja.sampleAction,/無料.*Wi-Fi接続.*IP取得/);
+  assert.match(item.copy.en.sampleAction,/free Wi-Fi and IP assignment case/);
   assert.ok(!app.markdown(d).includes(item.sampleUrl));
   assert.ok(!JSON.stringify(d).includes(item.sampleUrl));
-  assert.match(item.copy.ja.title,/運営者の有料資料/);
-  assert.match(item.copy.en.title,/Optional paid resource/);
+  assert.match(item.copy.ja.body,/運営者の任意購入資料/);
+  assert.match(item.copy.ja.action,/9 USD/);
+  assert.match(item.copy.en.body,/Optional paid material from this site/);
+  assert.match(item.copy.en.action,/USD 9/);
   const baseline=JSON.stringify(d);
   assert.equal(app.digitalResourcesFor({...d,brief:{...d.brief,voice:false}}).length,0);
   assert.equal(app.digitalResourcesFor(null).length,0);
