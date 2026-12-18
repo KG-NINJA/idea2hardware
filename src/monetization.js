@@ -21,16 +21,16 @@ const monetization = {
     sampleUrl:'https://github.com/KG-NINJA/dotchatpy/blob/main/docs/voice-device-failure-atlas-sample.md',
     copy:{
       ja:{
-        title:'運営者の有料資料（任意）',
-        body:'音声端末を開発したときの失敗事例5件です。通信や音声が止まったときの切り分けに使えます。実装手順や互換性保証ではありません。このツールの機能は無料のままで、入力文は購入先に渡しません。',
-        sampleAction:'無料見本1件を見る ↗',
-        action:'有料版5件の内容・価格を見る ↗'
+        title:'Wi-Fiにつながった。でも音声は届かない。',
+        body:'実機1台の開発で、どこまで動いたか、原因は特定できたか、次に何を確かめるかを5事例に整理しました。MarkdownとJSON入り。人の切り分けや、AIが「つながった」を「動いた」と誤判定しないかの評価に使えます。運営者の任意購入資料で、実装手順・互換性保証はありません。ツールは無料のまま、入力は購入先に送りません。',
+        sampleAction:'無料：Wi-Fi接続とIP取得の事例を読む ↗',
+        action:'全5事例（Markdown＋JSON）・9 USD ↗'
       },
       en:{
-        title:'Optional paid resource from this project’s maintainer',
-        body:'Five failure cases from a voice-terminal build, useful for troubleshooting network or audio issues. Not build instructions or a compatibility guarantee. This tool remains free, and your idea is not shared with the store.',
-        sampleAction:'Read one free sample case ↗',
-        action:'View all five paid cases and price ↗'
+        title:'Wi-Fi connected. Why is there no audio?',
+        body:'Five cases observed while building one voice terminal, each with evidence, open questions and the next check. Use the Markdown and JSON to troubleshoot or to test whether an AI agent mistakes connection for success. Optional paid material from this site’s maintainer, not build instructions or a compatibility guarantee. The tool stays free and does not send your idea to the store.',
+        sampleAction:'Read the free Wi-Fi and IP assignment case ↗',
+        action:'Get all five cases (Markdown + JSON), USD 9 ↗'
       }
     }
   }],
