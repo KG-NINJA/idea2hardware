@@ -5,7 +5,8 @@
 - Basic discovery, comparison and Markdown/JSON export remain free.
 - Active: one optional donation link to the maintainer's existing Buy Me a Coffee page: https://buymeacoffee.com/kgninja. It is a direct external link, opened only by the visitor. The URL contains no idea text or personal data.
 - Optional affiliate link: Seeed Studio XIAO selector, only for a matching microcontroller-board role. The link is labeled and may generate commission on qualifying purchases. No affiliate URL is written to design exports. This is a category link, not an approved part.
-- Inactive: paid digital reports, sponsored rankings and analytics-based advertising.
+- Optional first-party resource: [Device Integration Failure Atlas — Voice Pilot](https://buymeacoffee.com/kgninja/e/609826), shown only with voice-terminal designs. Content and checkout are handled by the existing store. Not a component recommendation or a prerequisite to using the free tool. No store link in design exports.
+- Inactive: sponsored rankings and analytics-based advertising.
 - 基本の探索・比較・保存は無料です。関連する設計にだけ任意の広告リンクを表示します。適合を保証する部品一覧ではありません。
 
 ## Rules / 運用ルール

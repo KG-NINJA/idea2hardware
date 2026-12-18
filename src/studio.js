@@ -106,6 +106,14 @@
         node(row,'span',' — ' + item.roles.join(' · '));
       }
     }
+    for (const item of digitalResourcesFor(d)) {
+      const copy = item.copy[ja ? 'ja' : 'en'];
+      const card = node(box,'aside',null,'support');
+      node(card,'h3',copy.title);
+      node(card,'p',copy.body);
+      const row = node(card,'p');
+      link(row,item.url,copy.action,'noopener noreferrer');
+    }
     const label = node(box,'label');
     const accept = node(label,'input');
     accept.type = 'checkbox';

@@ -251,3 +251,22 @@ test('XIAO link is exact, scoped, disclosed in both languages and absent from ex
   assert.ok(!app.markdown(design).includes(exact));
   assert.ok(!JSON.stringify(design).includes(exact));
 });
+
+test('optional first-party Atlas is shown for voice designs only, without shared user input', () => {
+  const b=app.discover(voiceExample,app.capabilities);
+  const d=app.design(b,app.podOptions(b)[0]);
+  const [item]=app.digitalResourcesFor(d);
+  assert.equal(d.brief.voice,true);
+  assert.equal(item.id,'voice-failure-atlas');
+  assert.equal(item.url,'https://buymeacoffee.com/kgninja/e/609826');
+  assert.equal(new URL(item.url).search,'');
+  assert.match(item.copy.ja.title,/運営者の有料資料/);
+  assert.match(item.copy.en.title,/Optional paid resource/);
+  const baseline=JSON.stringify(d);
+  assert.equal(app.digitalResourcesFor({...d,brief:{...d.brief,voice:false}}).length,0);
+  assert.equal(app.digitalResourcesFor(null).length,0);
+  assert.equal(JSON.stringify(d),baseline);
+  assert.ok(!baseline.includes(item.url));
+  assert.ok(!app.markdown(d).includes(item.url));
+  assert.ok(!app.activeMonetizationLinks().includes(item));
+});
