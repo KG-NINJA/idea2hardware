@@ -10,6 +10,7 @@
 </head>
 <body class="studio">
 <nav><b><span class="logo">i2</span> Idea2Hardware</b>
+<a href="#wired-epaper-hid" data-en="Wired e-paper example">電子ペーパー作例</a>
 <a href="#safety" data-en="Safety &amp; privacy">安全とプライバシー</a>
 <a href="https://buymeacoffee.com/kgninja" target="_blank" rel="sponsored noopener noreferrer" data-en="Support">支援</a>
 <button id="language" lang="en">English</button></nav>
@@ -71,6 +72,18 @@
       </svg>
     <span><strong>Open AI Voice Pod</strong> <span data-en="Try example ↗">例を見る ↗</span></span>
   </button>
+</section>
+<section id="wired-epaper-hid" aria-labelledby="wired-epaper-hid-title">
+  <span class="kicker" data-en="Design example · untested">作例 · 実機未検証</span>
+  <h2 id="wired-epaper-hid-title" data-en="Wired e-paper confirmation pad for an AI agent">電子ペーパーで確認する、有線のAI操作パッド</h2>
+  <p data-en="Show the proposed action before sending a keystroke. Example: the screen says ‘Next slide’; one physical button press sends one Right Arrow to your own PC.">電子ペーパーに「次のスライドへ」と表示し、物理ボタンを押したときだけ、自分のPCへ右矢印キーを1回送る構想です。</p>
+  <ul>
+    <li data-en="Candidate parts: Arduino Leonardo (ATmega32U4), an e-paper display module and a physical button. No ESP32, Wi-Fi or Bluetooth is required in the pad.">部品候補はArduino Leonardo（ATmega32U4）、電子ペーパーモジュール、物理ボタン。操作パッド自体にESP32、Wi-Fi、Bluetoothは不要です。</li>
+    <li data-en="The agent runs on the PC or in the cloud. The pad only accepts a fixed set of actions, rejects arbitrary keys and commands, and must not send input on connection or reconnection.">AIはPC側またはクラウドで動かします。パッドは決められた操作だけを受け付け、自由なキー列やコマンドは拒否し、USB接続・再接続だけでは入力を送りません。</li>
+    <li data-en="USB HID sends the key; it does not read the PC screen or verify that the slide changed. A frozen e-paper image is not proof that the pad is powered or ready.">USB HIDはキーを送るだけで、PC画面や実行結果は読めません。電子ペーパーに表示が残っていても、通電中・操作可能とは限りません。</li>
+  </ul>
+  <p class="hold" data-en="Concept only. Display voltage and compatibility are unverified. This page does not operate hardware; do not wire or power from this example.">構想のみ。画面の電圧・互換性は未確認です。このページは機器を操作しません。この作例だけをもとに配線・通電しないでください。</p>
+  <a href="https://docs.arduino.cc/hardware/leonardo/" target="_blank" rel="noopener noreferrer" data-en="Arduino Leonardo documentation (not an affiliate link)">Arduino Leonardo公式仕様（広告リンクではありません）</a>
 </section>
 <section id="safety">
   <h2 data-en="Safety &amp; privacy">安全とプライバシー</h2>
