@@ -75,12 +75,13 @@
 </section>
 <section id="wired-epaper-hid" aria-labelledby="wired-epaper-hid-title">
   <span class="kicker" data-en="Design example · untested">作例 · 実機未検証</span>
-  <h2 id="wired-epaper-hid-title" data-en="Wired e-paper confirmation pad for an AI agent">電子ペーパーで確認する、有線のAI操作パッド</h2>
-  <p data-en="Show the proposed action before sending a keystroke. Example: the screen says ‘Next slide’; one physical button press sends one Right Arrow to your own PC.">電子ペーパーに「次のスライドへ」と表示し、物理ボタンを押したときだけ、自分のPCへ右矢印キーを1回送る構想です。</p>
+  <h2 id="wired-epaper-hid-title" data-en="A general-purpose wired USB keyboard for AI agents">AIエージェント向けの汎用USBキーボード</h2>
+  <p data-en="An e-paper keyboard for automating a sequence of inputs, not just moving to the next slide. Connect it by USB to a compatible device you own or are authorized to operate. An agent on a PC or in the cloud prepares text entry, keyboard shortcuts and keyboard navigation as one task.">スライド送り専用ではなく、自分が操作を許可されたPCや対応機器にUSBキーボードとしてつなぎ、AIが文字入力・ショートカット・キーボードによる画面移動を一連の作業として実行する構想です。AIはPC側またはクラウドで動かします。</p>
   <ul>
-    <li data-en="Candidate parts: Arduino Leonardo (ATmega32U4), an e-paper display module and a physical button. No ESP32, Wi-Fi or Bluetooth is required in the pad.">部品候補はArduino Leonardo（ATmega32U4）、電子ペーパーモジュール、物理ボタン。操作パッド自体にESP32、Wi-Fi、Bluetoothは不要です。</li>
-    <li data-en="The agent runs on the PC or in the cloud. The pad only accepts a fixed set of actions, rejects arbitrary keys and commands, and must not send input on connection or reconnection.">AIはPC側またはクラウドで動かします。パッドは決められた操作だけを受け付け、自由なキー列やコマンドは拒否し、USB接続・再接続だけでは入力を送りません。</li>
-    <li data-en="USB HID sends the key; it does not read the PC screen or verify that the slide changed. A frozen e-paper image is not proof that the pad is powered or ready.">USB HIDはキーを送るだけで、PC画面や実行結果は読めません。電子ペーパーに表示が残っていても、通電中・操作可能とは限りません。</li>
+    <li data-en="Review once per task. The e-paper shows the intended device, the job and the actions included. A fresh physical press approves only the displayed task; the approved sequence then runs automatically. Example: navigate through a prepared form and enter text without submitting it.">作業ごとに一度確認。電子ペーパーに操作先・目的・入力内容を表示し、物理ボタンでその作業を許可します。許可後は一連の入力を自動実行します。たとえば、開いてあるフォームの項目を移動して文面を入力し、送信せずに止めます。</li>
+    <li data-en="Stop at any time with a dedicated button. A changed task needs fresh confirmation. Nothing is typed automatically on reconnect; expired approvals are discarded. A retained e-paper image does not mean the device is ready.">専用ボタンで途中停止。作業内容が変われば承認し直します。再接続時は自動入力せず、期限切れの承認は破棄します。電子ペーパーに表示が残っていても、操作できる状態とは限りません。</li>
+    <li data-en="USB HID sends keystrokes; it cannot see the screen, identify the focused app or confirm results. Screen-aware feedback needs a separate authorized channel. Verify target application, keyboard layout and device compatibility independently.">USB HIDはキーを送るだけで、画面・入力先のアプリ・処理結果は読み取れません。結果を見て次の操作を決める機能には、権限を与えた別経路が必要です。対応機器、入力先アプリ、キーボード配列は別途確認します。</li>
+    <li data-en="Candidate parts: Arduino Leonardo (ATmega32U4), an e-paper display module, and separate physical confirm and stop buttons. No ESP32, Wi-Fi or Bluetooth is required on the keyboard.">部品候補はArduino Leonardo（ATmega32U4）、電子ペーパーモジュール、物理の確認・停止ボタン。キーボード本体にESP32、Wi-Fi、Bluetoothは不要です。</li>
   </ul>
   <p class="hold" data-en="Concept only. Display voltage and compatibility are unverified. This page does not operate hardware; do not wire or power from this example.">構想のみ。画面の電圧・互換性は未確認です。このページは機器を操作しません。この作例だけをもとに配線・通電しないでください。</p>
   <a href="https://docs.arduino.cc/hardware/leonardo/" target="_blank" rel="noopener noreferrer" data-en="Arduino Leonardo documentation (not an affiliate link)">Arduino Leonardo公式仕様（広告リンクではありません）</a>
