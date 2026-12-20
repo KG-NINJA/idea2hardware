@@ -11,6 +11,7 @@
 <body class="studio">
 <nav><b><span class="logo">i2</span> Idea2Hardware</b>
 <a href="#wired-epaper-hid" data-en="Wired e-paper example">電子ペーパー作例</a>
+<a href="#pocket-crank-power" data-en="Hand-crank power concept">手回し電源の構想</a>
 <a href="#safety" data-en="Safety &amp; privacy">安全とプライバシー</a>
 <a href="https://buymeacoffee.com/kgninja" target="_blank" rel="sponsored noopener noreferrer" data-en="Support">支援</a>
 <button id="language" lang="en">English</button></nav>
@@ -92,6 +93,20 @@
     <p data-en="Purchases that qualify through the link below may earn this site a commission. This link is optional and does not affect the design.">下のリンク経由で条件を満たす購入があると、運営者に紹介料が入る場合があります。利用は任意で、設計には影響しません。</p>
     <p><a data-affiliate-program="seeed-xiao-selector" href="https://www.seeedstudio.com/xiao-selector?sensecap_affiliate=iqtp4in&amp;referring_service=link" target="_blank" rel="sponsored noopener noreferrer" data-en="Compare boards at Seeed Studio (affiliate link) · look for XIAO RP2040">Seeed Studioでボードを比較（広告リンク） · XIAO RP2040を探す</a></p>
   </aside>
+</section>
+<section id="pocket-crank-power" aria-labelledby="pocket-crank-power-title">
+  <span class="kicker" data-en="Engineering brief · targets, not test results">設計構想 · 以下は目標値、実測値ではありません</span>
+  <h2 id="pocket-crank-power-title" data-en="Pocket hand-crank power for one essential message">連絡を一本入れるための、小型手回しUSB電源</h2>
+  <p data-en="For an unexpectedly long wait and a nearly empty phone. The goal is emergency top-up, not a full charge or fast charging. Omit the radio, flashlight and solar panel to prioritize a fold-flat handle and a shape suitable for a daily bag.">病院などで待ち時間が伸び、スマホの残量が足りなくなったときの非常用です。満充電や急速充電ではなく、連絡できる余裕を作ることが目的。ラジオ・ライト・ソーラーは省き、ハンドルが本体に収まる持ち歩きやすい形を優先します。</p>
+  <h3 data-en="Provisional pass criteria">試作に進むための暫定合格基準</h3>
+  <ul>
+    <li data-en="Carry: target at most 150 g and 25 mm thick with the handle stowed. Include the handle and internal storage in the measurement.">携帯性：ハンドル収納時に150 g以下・厚さ25 mm以下を目標とし、ハンドルと蓄電部を含めて測ります。</li>
+    <li data-en="Energy: after 10 minutes at a pace users can sustain, deliver at least 0.5 Wh of additional energy to a USB meter and test load, compared with the same starting state with no cranking. This is an average of 3 W in usable energy over the 10-minute crank interval, not the rating of the output port.">発電：無理なく続けられる速さで10分回し、同じ初期残量で回さなかった場合より、USB電力計と試験負荷に0.5 Wh以上多く届けること。手回し10分あたりで使える電力に換算すると平均3 Wで、端子の定格とは別です。</li>
+    <li data-en="Output: store energy first, then provide a stable, standards-compliant 5 V USB output after cranking stops. Verify the load test in three runs from the same safe starting state; reject repeated output interruptions. Test charging and a short message separately on supported phones. Do not claim a common charge percentage or call duration.">給電：手回しでいったん蓄電し、止めた後も規格に沿った安定したUSB 5 Vで給電。同じ安全な初期状態から負荷試験を3回行い、出力が繰り返し途切れる構成は不合格。対応端末で充電と短い連絡を別途テストし、全機種共通の残量増加や通話時間はうたいません。</li>
+  </ul>
+  <p data-en="Benchmark: BBEST DR-01 shows that a 185 g device with a crank and USB output already exists, but its per-minute crank yield is not published. If the candidate misses the carry or energy target, do not market it as a daily emergency charger; compare it with a precharged small power bank instead.">比較対象のBBEST DR-01は約185 gで手回し・USB給電に対応していますが、1分回すと何Wh増えるかは公表されていません。重さか実効電力量の条件を満たせない場合は、日常携帯向けとはせず、充電済みの小型モバイルバッテリーと比較します。</p>
+  <p class="hold" data-en="No prototype or safety certification. Use a qualified battery and USB power design for any future prototype; validate heat, fault protection and mechanical durability before phone testing or commercialization. No wiring, battery assembly or charging procedure is provided.">試作・安全認証は未実施です。今後の試作では保護機能付きの蓄電部と規格に適合したUSB電源設計を専門家が確認し、スマホ接続や製品化の前に発熱・異常時保護・ハンドルの耐久性を検証します。配線・電池組み立て・通電手順は掲載しません。</p>
+  <p><a href="https://www.bbest.co.jp/SHOP/DR-01.html" target="_blank" rel="noopener noreferrer" data-en="Reference product: BBEST DR-01 specifications (not an affiliate link)">比較対象：BBEST DR-01の仕様（広告ではありません）</a> · <a href="https://usb.org/usb-charger-pd" target="_blank" rel="noopener noreferrer" data-en="USB-IF power delivery guidance">USB-IFの給電資料</a></p>
 </section>
 <section id="safety">
   <h2 data-en="Safety &amp; privacy">安全とプライバシー</h2>
