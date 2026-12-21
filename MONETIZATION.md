@@ -6,6 +6,7 @@
 - Active: one optional donation link to the maintainer's existing Buy Me a Coffee page: https://buymeacoffee.com/kgninja. It is a direct external link, opened only by the visitor. The URL contains no idea text or personal data.
 - Optional affiliate link: Seeed Studio XIAO selector, only for a matching microcontroller-board role. The link is labeled and may generate commission on qualifying purchases. No affiliate URL is written to design exports. This is a category link, not an approved part.
 - Optional first-party resource: [Device Integration Failure Atlas — Voice Pilot](https://buymeacoffee.com/kgninja/e/609826), shown only with voice-terminal designs. Content and checkout are handled by the existing store. Not a component recommendation or a prerequisite to using the free tool. No store link in design exports.
+- Inactive: DFRobot product-level affiliate links. No account approval or issued product links are configured. Generic role-only BOMs cannot show a DFRobot link.
 - Inactive: sponsored rankings and analytics-based advertising.
 - 基本の探索・比較・保存は無料です。関連する設計にだけ任意の広告リンクを表示します。適合を保証する部品一覧ではありません。
 
@@ -23,6 +24,8 @@
 ### Affiliate procurement links
 
 Before activation, document the approved program, exact destination, disclosure wording, revenue owner and reconciliation source. Link only to appropriate category or search pages until exact parts are independently reviewed. Do not let compensation affect ordering.
+
+DFRobot supports product links only. Enable only after the affiliate account is approved and independent review confirms the issued static product URL, eligible listing, disclosure and reconciliation. Require the design to already identify the same manufacturer and exact SKU on technical grounds. Do not populate a generic BOM, substitute parts, or reuse the Seeed role filter to show an ad. Keep URLs out of both exports. See the [DFRobot affiliate rules](https://www.dfrobot.com/affiliates).
 
 ### Paid digital reports or templates
 
