@@ -42,6 +42,9 @@ const monetization = {
       ja:{action:'Seeed StudioでXIAOシリーズを見る（広告リンク）'},
       en:{action:'Browse the XIAO family at Seeed Studio (affiliate link)'}
     }
+  },{
+    id:'dfrobot-sku', type:'affiliate', partner:'dfrobot',
+    active:false, approved:false, reviewed:false, products:[]
   }],
   policy:{
     ranking:'Commercial relationships must never change discovery results, architecture order or component safety review.',
@@ -62,7 +65,8 @@ function validMonetizationUrl(item) {
 function activeMonetizationLinks() {
   const support = monetization.support;
   const donation = support?.active === true && support.type === 'donation' && validMonetizationUrl(support) ? [support] : [];
-  return [...donation, ...monetization.procurementPrograms.filter(isReviewedProcurementProgram)];
+  return [...donation, ...monetization.procurementPrograms
+    .filter(program => program.partner !== 'dfrobot' && isReviewedProcurementProgram(program))];
 }
 
 function isReviewedProcurementProgram(program) {
@@ -70,12 +74,42 @@ function isReviewedProcurementProgram(program) {
     program.reviewed === true && validMonetizationUrl(program);
 }
 
+function dfrobotLinksFor(program, bom) {
+  if (program.type !== 'affiliate' || program.active !== true ||
+      program.approved !== true || program.reviewed !== true) return [];
+  const links = new Map();
+  for (const product of program.products ?? []) {
+    if (product?.manufacturer !== 'DFRobot' || !/^[A-Z0-9][A-Z0-9-]*$/.test(product.sku ?? '') ||
+        product.issued !== true || product.eligible !== true || product.reviewed !== true ||
+        !validMonetizationUrl(product)) continue;
+    const url = new URL(product.url);
+    if (url.hostname !== 'www.dfrobot.com' || url.port ||
+        !/^\/product-\d+\.html$/.test(url.pathname) || !url.search) continue;
+    const roles = bom.filter(row => row?.part?.manufacturer === product.manufacturer &&
+        row.part.sku === product.sku && typeof row.role === 'string' && row.role)
+      .map(row => row.role);
+    if (!roles.length) continue;
+    links.set(product.sku,{
+      id:program.id + '-' + product.sku, type:'affiliate', url:product.url,
+      roles:[...new Set(roles)],
+      copy:{
+        ja:{action:'DFRobotで ' + product.sku + ' を見る（広告リンク）'},
+        en:{action:'View ' + product.sku + ' at DFRobot (affiliate link)'}
+      }
+    });
+  }
+  return [...links.values()];
+}
+
 function procurementLinksFor(design) {
-  const roles = new Set((design?.bom ?? []).map(row => row.role));
-  return monetization.procurementPrograms
-    .filter(isReviewedProcurementProgram)
-    .map(program => ({...program,roles:(program.roles ?? []).filter(role => roles.has(role))}))
-    .filter(program => program.roles.length);
+  const bom = design?.bom ?? [];
+  const roles = new Set(bom.map(row => row.role));
+  return monetization.procurementPrograms.flatMap(program => {
+    if (program.partner === 'dfrobot') return dfrobotLinksFor(program, bom);
+    if (!isReviewedProcurementProgram(program)) return [];
+    const matching = (program.roles ?? []).filter(role => roles.has(role));
+    return matching.length ? [{...program,roles:matching}] : [];
+  });
 }
 
 function digitalResourcesFor(design) {
