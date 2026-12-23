@@ -1,0 +1,13 @@
+name = "idea2hardware-parts-mcp"
+main = "worker.mjs"
+compatibility_date = "2026-12-23"
+workers_dev = false
+preview_urls = false
+
+[vars]
+PARTS_MCP_ENABLED = "0"
+
+# Do not enable raw request logging in the review build.
+# Review account-specific costs and redaction before adding observability.
+[observability]
+enabled = false
