@@ -11,6 +11,7 @@
 <body class="studio">
 <nav><b><span class="logo">i2</span> Idea2Hardware</b>
 <a href="#wired-epaper-hid" data-en="Wired e-paper example">電子ペーパー作例</a>
+<a href="#agent-hid" data-en="Voice-driven Agent HID">音声AI入力端末</a>
 <a href="#pocket-crank-power" data-en="Hand-crank power concept">手回し電源の構想</a>
 <a href="#safety" data-en="Safety &amp; privacy">安全とプライバシー</a>
 <a href="https://buymeacoffee.com/kgninja" target="_blank" rel="sponsored noopener noreferrer" data-en="Support">支援</a>
@@ -93,6 +94,34 @@
     <p data-en="Purchases that qualify through the link below may earn this site a commission. This link is optional and does not affect the design.">下のリンク経由で条件を満たす購入があると、運営者に紹介料が入る場合があります。利用は任意で、設計には影響しません。</p>
     <p><a data-affiliate-program="seeed-xiao-selector" href="https://www.seeedstudio.com/xiao-selector?sensecap_affiliate=iqtp4in&amp;referring_service=link" target="_blank" rel="sponsored noopener noreferrer" data-en="Compare boards at Seeed Studio (affiliate link) · look for XIAO RP2040">Seeed Studioでボードを比較（広告リンク） · XIAO RP2040を探す</a></p>
   </aside>
+</section>
+<section id="agent-hid" aria-labelledby="agent-hid-title">
+  <span class="kicker" data-en="New concept · January 2027 · hardware not yet validated">新構想 · 2027年1月 · 実機未検証</span>
+  <h2 id="agent-hid-title" data-en="KG Agent HID — a pocket voice-controlled AI input device">KG Agent HID：声で複数の端末を操作するAI入力デバイス</h2>
+  <p data-en="What if a pocket-sized touch e-paper device could understand your voice and act as a keyboard and mouse for the computer you choose? This independent concept combines on-device speech recognition, an AI planner and standard HID input. It is inspired by voice-driven computer use; it is not an official Skydive product or integration.">ポケットに入るタッチ式電子ペーパー端末に話しかけるだけで、選んだPCやスマートフォンを操作できたら。端末内音声認識・AIによる意図解釈・標準HIDを組み合わせる独自の構想です。音声Computer Useに着想を得たもので、Skydiveの公式製品・公式連携ではありません。</p>
+  <div class="diagram" data-en="Touch to speak → TinyASR → Japanese transcript → Codex planner → validated input actions → USB / Bluetooth HID → authorized target device">タップして話す → TinyASR → 日本語文字化 → Codexで意図解釈 → 操作手順の検証 → USB／Bluetooth HID → 許可された対象機器</div>
+  <h3 data-en="What it could do">できることのイメージ</h3>
+  <ul>
+    <li data-en="Say “Open the browser on Omarchy and search for today's news.” Select one paired or connected device; an AI plan turns the request into ordinary input actions.">「Omarchyでブラウザーを開いて今日のニュースを検索して」と話す。接続先を1台選び、AIが通常の操作に変換します。</li>
+    <li data-en="A small touch e-paper screen shows the selected device, recognized words, action summary and a stop control; a microphone and speaker handle speech and feedback. The display refresh is not a real-time desktop viewer.">小型のタッチ式電子ペーパー画面には接続先、認識文、操作内容と停止操作だけを表示。内蔵マイク・スピーカーで音声入力と応答を扱います。PC画面のリアルタイム表示用ではありません。</li>
+    <li data-en="Standard keyboard and mouse input is a candidate for Windows, Linux and compatible Chromebooks. An iPhone can use supported pointer devices with AssistiveTouch; pairing and model-specific operation need testing.">Windows、Linux、対応Chromebookには一般的なキーボード・マウス入力を想定。iPhoneは対応ポインタ機器とAssistiveTouchの利用を検討します。ペアリングと機種別動作は要検証です。</li>
+  </ul>
+  <h3 data-en="Candidate component roles — not an approved bill of materials">部品候補（購入・互換性の保証なし）</h3>
+  <div class="tiles">
+    <article><h3 data-en="Compute: Raspberry Pi Zero 2 W">制御・音声処理：Raspberry Pi Zero 2 W</h3><p data-en="ARM Linux, 512 MB RAM, wireless connectivity and USB OTG. TinyASR's Japanese model is about 37 MiB compressed; running memory and latency on this board must be measured. Use an existing computer for Codex in the first prototype.">ARM Linux、512 MB RAM、無線通信、USB OTG。TinyASRの日本語モデルは圧縮時約37 MiBですが、実行時メモリと認識速度は実測が必要です。初期試作のCodexは既存PC側で動かします。</p><a href="https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/" target="_blank" rel="noopener noreferrer" data-en="Raspberry Pi official specifications (not an affiliate link)">Raspberry Pi公式仕様（広告ではありません）</a></article>
+    <article><h3 data-en="Display and audio">電子ペーパー・音声部</h3><p data-en="A card-sized touch e-paper module, compatible microphone and speaker/audio interface. Verify touch response, partial refresh, audio levels, power and safe stop indication before choosing specific parts.">カードサイズのタッチ式電子ペーパーモジュール、対応マイクとスピーカー／音声インターフェース。タッチ応答、部分更新、音量、電力、安全停止表示を確認してから部品を確定します。</p></article>
+    <article><h3 data-en="Optional wired HID controller: XIAO RP2040">有線HID専用の候補：XIAO RP2040</h3><p data-en="Separate USB keyboard/mouse controller if the main computer handles recognition and AI planning. It is not the processor for TinyASR or Codex and does not provide built-in Bluetooth. Its firmware and display compatibility remain untested.">既存PCなどで音声認識とAI判断を行う構成で、専用USBキーボード・マウス制御を分離する場合の候補。TinyASRやCodexを動かす本体ではなく、Bluetoothも内蔵していません。ファームウェアや画面との適合は未検証です。</p><a href="https://wiki.seeedstudio.com/XIAO-RP2040/" target="_blank" rel="noopener noreferrer" data-en="XIAO RP2040 specifications (not an affiliate link)">XIAO RP2040公式仕様（広告ではありません）</a></article>
+  </div>
+  <aside aria-labelledby="agent-hid-procurement-title">
+    <h3 id="agent-hid-procurement-title" data-en="Compare a wired HID board (optional advertisement)">有線HIDボードを比較する（任意・広告）</h3>
+    <p data-en="Purchases that qualify through the link below may earn the site a commission. This comparison is optional; rankings and technical recommendations are independent of compensation. The selector also includes boards outside this design, including ESP32.">下のリンク経由で条件を満たす購入があると、運営者に紹介料が入る場合があります。利用は任意で、紹介料は技術判断や比較順に影響しません。比較ページには対象外のESP32等も含まれます。</p>
+    <p><a data-affiliate-program="seeed-xiao-selector" href="https://www.seeedstudio.com/xiao-selector?sensecap_affiliate=iqtp4in&amp;referring_service=link" target="_blank" rel="sponsored noopener noreferrer" data-en="Seeed Studio XIAO family comparison (affiliate link) · look for RP2040">Seeed Studio XIAOシリーズを比較（広告リンク） · RP2040を探す</a></p>
+  </aside>
+  <h3 data-en="How to make this genuinely agentic">AIの判断を操作結果につなげる</h3>
+  <p data-en="HID alone cannot read the target screen or discover the focused application. Where an authorized screen feedback path exists, use it to verify the result before planning the next action. The voice audio stays on the recognition device; approved transcript and selected screen context may be sent to the AI planner. Codex requires access and allowance; this is not a fully offline AI system.">HIDだけでは相手の画面や入力先アプリ、操作結果は分かりません。許可された画面取得経路がある場合だけ、結果を確認して次の操作を決めます。音声は認識端末内に留め、承認した文字情報・必要な画面情報のみをAIへ渡す設計です。Codexには接続と利用枠が必要なため、AI全体が完全オフラインという意味ではありません。</p>
+  <p data-en="Start with the existing PC prototype. Benchmark speech-to-action latency and accuracy, test device identity and Japanese IME input, then test keyboard/mouse HID with a harmless local editor. Add wireless operation only after explicit pairing, visible target selection and stop controls work. Routine safe actions may run within agreed boundaries; sending, purchases, deletion and other sensitive actions require specific confirmation. Reject unknown actions, stale approvals and unattended input on reconnect.">まず既存PCで音声から操作案までの認識時間や精度、接続先識別、日本語IME入力を確認し、無害なローカルエディターでHID操作を試します。無線化は明示的なペアリング、操作先の表示と停止機能の確認後。日常操作は許可範囲内で実行し、送信・購入・削除などは個別確認。未知の操作、期限切れ承認、再接続時の意図しない入力は拒否します。</p>
+  <p class="hold" data-en="Concept only: no completed hardware, device-wide compatibility, latency or safety certification is claimed. No purchase is needed to read this article. Verify the electrical design, power and exact components before wiring or powering anything.">構想段階です。完成品、全端末への対応、認識速度、安全認証は未確認。本記事を読むための購入は不要です。配線・通電前に電源設計、電気的適合、部品の型番を専門家が確認してください。</p>
+  <p><a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener noreferrer">TinyASR</a> · <a href="https://developers.openai.com/blog/eval-skills" target="_blank" rel="noopener noreferrer">OpenAI Codex CLI</a> · <a href="https://docs.kernel.org/usb/gadget_hid.html" target="_blank" rel="noopener noreferrer">Linux USB HID gadget</a> · <a href="https://support.apple.com/ja-jp/111775" target="_blank" rel="noopener noreferrer">Apple AssistiveTouch</a></p>
 </section>
 <section id="pocket-crank-power" aria-labelledby="pocket-crank-power-title">
   <span class="kicker" data-en="Engineering brief · targets, not test results">設計構想 · 以下は目標値、実測値ではありません</span>
